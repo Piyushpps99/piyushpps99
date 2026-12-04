@@ -1,0 +1,669 @@
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the beauty of nature, wildlife, forests, oceans, climate and conservation.">
+  <title>Nature | Explore Our Living Planet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #06130e;
+      --bg-surface: #0b1f17;
+      --bg-card: rgba(15, 38, 29, 0.72);
+      --emerald-primary: #10b981;
+      --emerald-light: #34d399;
+      --emerald-glow: rgba(16, 185, 129, 0.3);
+      --gold-accent: #fbbf24;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-light: rgba(255, 255, 255, 0.1);
+      --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 8%;
+      background: rgba(6, 19, 14, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .avatar-frame {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--emerald-primary);
+      box-shadow: 0 0 15px var(--emerald-glow);
+      flex-shrink: 0;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .brand-name span {
+      color: var(--emerald-light);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      font-weight: 500;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: var(--emerald-light);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 8%;
+      background-image: linear-gradient(rgba(6, 19, 14, 0.55), rgba(6, 19, 14, 0.85)),
+                        url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2000&q=85');
+      background-size: cover;
+      background-position: center;
+      transition: background-image 1.2s ease-in-out;
+      position: relative;
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      animation: fadeInUp 1s ease;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald-light);
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.6rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 22px;
+      text-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #e2e8f0;
+      max-width: 650px;
+      margin: 0 auto 34px;
+      font-weight: 300;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 36px;
+      background: linear-gradient(135deg, var(--emerald-primary), #059669);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      border-radius: 50px;
+      box-shadow: 0 8px 25px var(--emerald-glow);
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.5);
+    }
+
+    /* Sections & Containers */
+    section {
+      padding: 95px 8%;
+    }
+
+    section.soft {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .tag {
+      color: var(--emerald-light);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      margin-bottom: 10px;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+
+    .section-head h2, .intro-copy h2, .callout h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* About Section */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .intro-image {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--border-light);
+    }
+
+    .intro-copy p {
+      color: #cbd5e1;
+      margin-bottom: 18px;
+      font-size: 1.03rem;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .fact {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      padding: 18px 16px;
+      border-radius: 14px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .fact:hover {
+      border-color: var(--emerald-primary);
+      transform: translateY(-3px);
+    }
+
+    .fact strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--emerald-light);
+      margin-bottom: 4px;
+    }
+
+    .fact span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Cards Grid */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(52, 211, 153, 0.45);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card-content {
+      padding: 26px;
+      flex-grow: 1;
+    }
+
+    .card-content h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .card-content p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Conservation Callout & Tips */
+    .callout {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(6, 78, 59, 0.4));
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 24px;
+      padding: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .callout > div {
+      max-width: 680px;
+    }
+
+    .callout p {
+      color: #e2e8f0;
+      font-size: 1.05rem;
+    }
+
+    .tips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .tip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      padding: 26px;
+      border-radius: 16px;
+      transition: var(--transition);
+    }
+
+    .tip:hover {
+      border-color: var(--emerald-primary);
+      background: rgba(16, 185, 129, 0.08);
+      transform: translateY(-4px);
+    }
+
+    .tip h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: #f8fafc;
+    }
+
+    .tip p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Footer & Smooth Ticker */
+    footer {
+      background: #040d09;
+      border-top: 1px solid var(--border-light);
+      padding: 40px 8% 28px;
+      text-align: center;
+    }
+
+    .ticker-wrap {
+      overflow: hidden;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      border-radius: 12px;
+      padding: 14px 0;
+      margin-bottom: 24px;
+    }
+
+    .ticker-text {
+      display: inline-block;
+      white-space: nowrap;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      padding-left: 100%;
+      animation: ticker 38s linear infinite;
+    }
+
+    .ticker-wrap:hover .ticker-text {
+      animation-play-state: paused;
+    }
+
+    .footer-credit {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-credit span {
+      color: var(--emerald-light);
+      font-weight: 600;
+    }
+
+    @keyframes ticker {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 900px) {
+      .intro-grid {
+        grid-template-columns: 1fr;
+      }
+      .intro-image {
+        height: 320px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .callout {
+        padding: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="https://www.google.com/search?q=piyushpps99" target="_blank" rel="noopener" class="brand-logo">
+      <div class="avatar-frame">
+        <img src="11.jfif"  alt="Thakur Piyush Singh Profile">
+      </div>
+      <div class="brand-name">Thakur <span>Piyush</span> Singh</div>
+    </a>
+    <nav class="nav-links">
+      <a href="#home">Nature</a>
+      <a href="#about">About Nature</a>
+      <a href="#ecosystems">Ecosystems</a>
+      <a href="#wildlife">Wildlife</a>
+      <a href="#conservation">Conservation</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        
+        <h1>Explore the<br>Beauty of Nature</h1>
+        <p>From green forests and flowing rivers to oceans, mountains, plants and wildlife — nature is the living world that supports every form of life.</p>
+        <a class="btn" href="#about">Explore Nature</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container intro-grid">
+        <img class="intro-image" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85" alt="Mountain lake surrounded by green forests">
+        <div class="intro-copy">
+          <div class="tag">About Nature</div>
+          <h2>Our planet, our home</h2>
+          <p>Nature includes all living and non-living things found on Earth. It includes people, animals, plants, forests, rivers, oceans, mountains, air, soil and weather.</p>
+          <p>Every part of nature is connected. Plants release oxygen, insects help pollinate flowers, forests provide habitats, and rivers carry fresh water. Healthy natural systems make life possible.</p>
+          <div class="facts">
+            <div class="fact"><strong>Air</strong><span>For breathing</span></div>
+            <div class="fact"><strong>Water</strong><span>For all life</span></div>
+            <div class="fact"><strong>Soil</strong><span>For plant growth</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="ecosystems">
+      <div class="container">
+        <div class="section-head">
+          <div class="tag">The natural world</div>
+          <h2>Different parts of nature</h2>
+          <p>Explore the major environments and natural systems that make Earth rich, balanced and full of life.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80" alt="Sunlight passing through a forest">
+            <div class="card-content">
+              <h3>Forests</h3>
+              <p>Forests are home to countless species. They store carbon, protect soil, support rainfall patterns and provide clean air.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80" alt="Blue ocean waves">
+            <div class="card-content">
+              <h3>Oceans</h3>
+              <p>Oceans cover most of Earth's surface. They support marine life, influence climate and provide food and livelihoods.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80" alt="High mountain peaks">
+            <div class="card-content">
+              <h3>Mountains</h3>
+              <p>Mountains shape weather and rivers, store snow and ice, and provide unique habitats for plants and animals.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=900&q=80" alt="Waterfall flowing into a river">
+            <div class="card-content">
+              <h3>Rivers and lakes</h3>
+              <p>Freshwater ecosystems provide drinking water, support agriculture and create habitats for many species.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="Green fields and countryside">
+            <div class="card-content">
+              <h3>Land and soil</h3>
+              <p>Healthy soil stores nutrients and water, supports crops and grasslands, and helps many organisms thrive.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=80" alt="Sunrise over a natural landscape">
+            <div class="card-content">
+              <h3>Weather and climate</h3>
+              <p>Sunlight, air, water and temperature shape daily weather and long-term climate across the planet.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="wildlife">
+      <div class="container">
+        <div class="section-head">
+          <div class="tag">Life on Earth</div>
+          <h2>Plants, animals and biodiversity</h2>
+          <p>Biodiversity means the variety of living things — from tiny organisms to giant trees and large animals.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Sunlight in a green natural landscape">
+            <div class="card-content">
+              <h3>Plants</h3>
+              <p>Plants make food using sunlight, absorb carbon dioxide, release oxygen and provide shelter and food for wildlife.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1459262838948-3e2de6c1ec80?auto=format&fit=crop&w=900&q=80" alt="Wild bird perched on a branch">
+            <div class="card-content">
+              <h3>Birds and insects</h3>
+              <p>Birds and insects help pollinate plants, spread seeds and keep ecosystems working in balance.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=900&q=80" alt="Wild elephant in its natural habitat">
+            <div class="card-content">
+              <h3>Wild animals</h3>
+              <p>Animals are part of food chains and natural habitats. Protecting them also protects the ecosystems they depend on.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="conservation">
+      <div class="container">
+        <div class="callout">
+          <div>
+            <div class="eyebrow">Care for our planet</div>
+            <h2>Protect nature, protect our future</h2>
+            <p>Pollution, habitat loss, climate change and overuse of natural resources put pressure on ecosystems. Small responsible actions, supported by community and global efforts, can make a difference.</p>
+          </div>
+          <a class="btn" href="#simple-actions">Take Action</a>
+        </div>
+
+        <div class="section-head" id="simple-actions" style="margin-top: 70px;">
+          <div class="tag">Simple actions</div>
+          <h2>How can we help nature?</h2>
+          <p>Good habits at home, school and in our communities can help keep the environment healthy.</p>
+        </div>
+
+        <div class="tips">
+          <div class="tip"><h3>🌳 Plant and protect trees</h3><p>Grow native plants and care for existing trees and green spaces.</p></div>
+          <div class="tip"><h3>💧 Save water</h3><p>Turn off taps when not needed and avoid wasting clean water.</p></div>
+          <div class="tip"><h3>♻️ Reduce waste</h3><p>Reuse useful items, recycle correctly and avoid single-use plastic where possible.</p></div>
+          <div class="tip"><h3>🐾 Respect wildlife</h3><p>Keep a safe distance from wild animals and never disturb their habitats.</p></div>
+          <div class="tip"><h3>⚡ Save energy</h3><p>Switch off lights and appliances when they are not in use.</p></div>
+          <div class="tip"><h3>🌱 Keep places clean</h3><p>Use bins, join local clean-up activities and never throw waste into rivers or parks.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="ticker-wrap">
+        <div class="ticker-text">
+          My name is Thakur Piyush Singh. Our life needs air, water, food, and a beautiful environment. Through this website, I want to share knowledge about forests, oceans, mountains, rivers, plants, animals, and biodiversity. My aim is to spread awareness about environmental protection and encourage everyone to save water, plant trees, reduce pollution, and protect wildlife. Let's work together to make our planet greener, cleaner, and healthier for future generations.
+        </div>
+      </div>
+	 
+      <div class="brand-name">Thakur <span>Piyush</span> Singh</div>
+      <p class="footer-credit">Designed & Developed by <span>Thakur Piyush Singh</span> • Protecting Nature Together</p>
+    </div>
+  </footer>
+
+  <script>
+    const hero = document.querySelector(".hero");
+    const images = [
+      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e",
+      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e",
+      "https://images.unsplash.com/photo-1500375592092-40eb2168fd21",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b",
+      "https://images.unsplash.com/photo-1433086966358-54859d0ed716"
+    ];
+
+    let index = 0;
+
+    setInterval(() => {
+      index = (index + 1) % images.length;
+      hero.style.backgroundImage =
+        `linear-gradient(rgba(6, 19, 14, 0.55), rgba(6, 19, 14, 0.85)), url('${images[index]}?auto=format&fit=crop&w=2000&q=85')`;
+    }, 2000);
+  </script>
+</body>
+</html>
