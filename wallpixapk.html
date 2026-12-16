@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="logo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+
+<title>WallPix | Premium Wallpapers</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080b16;
+    --card: #11182a;
+    --white: #fff;
+    --muted: #9ba8c2;
+    --blue: #28c9f2;
+    --purple: #9064ff;
+    --logo-red: #e61c24;
+    --logo-red-dark: #8b0c12;
+    --accent-glow: #e61c2444;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button, input { font: inherit; }
+button, a { cursor: pointer; }
+a { text-decoration: none; color: inherit; }
+
+/* NAVBAR */
+
+.navbar {
+    min-height: 80px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ffffff15;
+    background: rgba(8, 11, 22, 0.92);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 26px;
+    font-weight: 800;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.logo-img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 6px var(--logo-red));
+    border-radius: 50%;
+}
+
+.logo-accent { color: var(--logo-red); }
+
+.navbar nav {
+    display: flex;
+    gap: 28px;
+}
+
+.navbar nav a {
+    color: var(--muted);
+    transition: .3s;
+}
+
+.navbar nav a:hover { color: var(--logo-red); }
+
+.nav-fav {
+    padding: 11px 20px;
+    border: 1px solid var(--logo-red);
+    background: transparent;
+    color: white;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-fav:hover {
+    background: var(--logo-red);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 560px;
+    padding: 65px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    background:
+    radial-gradient(circle at 75% 45%,#8b0c1225,transparent 35%),
+    radial-gradient(circle at 25% 65%,#4545a522,transparent 40%),
+    linear-gradient(120deg,#080b16,#101a34);
+    overflow: hidden;
+}
+
+.tag {
+    color: #ff5252;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: clamp(42px,5vw,68px);
+    line-height: 1.08;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    display: block;
+    background: linear-gradient(90deg,#ff3344,#9064ff);
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.description {
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.8;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 25px;
+    background: linear-gradient(100deg, var(--logo-red), #9064ff);
+    border-radius: 12px;
+    font-weight: 700;
+    transition: .3s;
+    box-shadow: 0 5px 20px rgba(230, 28, 36, 0.3);
+}
+
+.hero-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(230, 28, 36, 0.5);
+}
+
+.hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 45px;
+}
+
+.hero-stats h3 {
+    color: var(--logo-red);
+    font-size: 25px;
+}
+
+.hero-stats p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* PROFILE */
+
+.profile-area {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 420px;
+}
+
+.profile-circle {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border: 2px solid var(--logo-red);
+    border-radius: 50%;
+    box-shadow: 0 0 60px rgba(230, 28, 36, 0.25);
+}
+
+.profile-badge {
+    position: absolute;
+    top: 15px;
+    right: 6%;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: #080b16;
+    border: 2px solid var(--logo-red);
+    padding: 6px;
+    z-index: 3;
+    box-shadow: 0 0 25px rgba(230, 28, 36, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.profile-img {
+    width: 290px;
+    height: 350px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 150px 150px 25px 25px;
+    border: 4px solid #8a71ff;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 20px 60px #0008;
+}
+
+.profile-label {
+    position: absolute;
+    z-index: 2;
+    bottom: 10px;
+    left: 4%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 15px 20px;
+    border: 1px solid #ffffff22;
+    background: #11182add;
+    border-radius: 15px;
+    backdrop-filter: blur(15px);
+}
+
+.profile-label h3 { font-size: 14px; }
+.profile-label p { font-size: 11px; color: var(--muted); }
+
+.online-dot {
+    width: 9px;
+    height: 9px;
+    background: #40e6a2;
+    border-radius: 50%;
+}
+
+/* GALLERY */
+
+main { padding: 65px 7%; }
+
+.gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.gallery-header h2 {
+    font-size: 36px;
+    font-family: 'Space Grotesk',sans-serif;
+}
+
+.gallery-header h2 span { color: var(--logo-red); }
+
+.muted {
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.search-box {
+    width: 350px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1px solid #ffffff22;
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.search-box:focus-within {
+    border-color: var(--logo-red);
+}
+
+.search-box span { font-size: 20px; color: var(--muted); }
+
+.search-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 35px 0;
+}
+
+.category-chip {
+    padding: 11px 23px;
+    border-radius: 30px;
+    background: #151d32;
+    border: 1px solid #ffffff15;
+    color: #b5c0d8;
+    transition: .3s;
+}
+
+.category-chip:hover,
+.category-chip.active {
+    background: linear-gradient(100deg, var(--logo-red), #923fff);
+    color: white;
+    border-color: transparent;
+}
+
+.gallery-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.gallery-heading span {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+    margin-left: 8px;
+}
+
+.favorite-filter {
+    background: transparent;
+    color: #ff7b82;
+    border: 1px solid var(--logo-red);
+    padding: 10px 18px;
+    border-radius: 25px;
+    transition: .3s;
+}
+
+.favorite-filter:hover,
+.favorite-filter.active {
+    background: var(--logo-red);
+    color: white;
+}
+
+.wallpaper-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.wallpaper-card {
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid #ffffff15;
+    border-radius: 16px;
+    transition: .3s;
+}
+
+.wallpaper-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--logo-red);
+    box-shadow: 0 10px 25px rgba(230, 28, 36, 0.2);
+}
+
+.wallpaper-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+    background: #0c1220;
+}
+
+.card-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+}
+
+.card-info p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.card-info button {
+    background: transparent;
+    border: none;
+    color: #ff6b72;
+    font-size: 23px;
+    transition: transform .2s;
+}
+
+.card-info button:hover {
+    transform: scale(1.18);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 10px;
+    color: var(--muted);
+}
+
+.empty-state button {
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: var(--logo-red);
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+
+.hidden { display: none !important; }
+
+/* ABOUT */
+
+.about {
+    padding: 70px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    background: #101629;
+}
+
+.about-image {
+    position: relative;
+}
+
+.about-image > img {
+    width: 260px;
+    height: 310px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 2px solid var(--logo-red);
+}
+
+.about-logo-badge {
+    position: absolute;
+    bottom: -15px;
+    right: -15px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #080b16;
+    border: 2px solid var(--logo-red);
+    padding: 5px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7);
+}
+
+.about-logo-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.about-content { max-width: 550px; }
+
+.about-content h2 {
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.about-content p:not(.tag) {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.creator-signature {
+    color: var(--logo-red);
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-top: 1px solid #ffffff18;
+}
+
+footer p, footer small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer-credit {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.footer-credit strong {
+    color: var(--logo-red);
+    font-size: 14px;
+}
+
+/* PREVIEW */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: #000d;
+    backdrop-filter: blur(8px);
+}
+
+.preview-panel {
+    position: relative;
+    width: min(750px,100%);
+    padding: 20px;
+    background: #11182a;
+    border: 1px solid #ffffff18;
+    border-radius: 20px;
+    z-index: 1;
+}
+
+.preview-panel > img {
+    width: 100%;
+    max-height: 460px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #080b16;
+}
+
+.close-button {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    z-index: 2;
+    background: #080b16;
+    color: white;
+    border: 1px solid #ffffff22;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 22px;
+}
+
+.preview-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.preview-info p {
+    color: var(--logo-red);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.preview-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.preview-actions button {
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: none;
+    color: white;
+    font-weight: 600;
+    background: linear-gradient(100deg, var(--logo-red), #7c43ff);
+}
+
+#downloadMessage {
+    margin-top: 12px;
+    color: #40e6a2;
+    font-size: 12px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #202b43;
+    border: 1px solid var(--logo-red);
+    color: white;
+    padding: 13px 22px;
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+    z-index: 100;
+}
+
+.toast.show { opacity: 1; }
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .hero { grid-template-columns: 1fr; }
+    .profile-area { margin-top: 20px; }
+    .wallpaper-grid { grid-template-columns: repeat(2,1fr); }
+    .gallery-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-box { width: 100%; }
+    .about {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media(max-width:550px) {
+    .navbar { padding: 15px 4%; }
+    .navbar nav { display: none; }
+    .hero { padding: 45px 6%; }
+    .hero h1 { font-size: 43px; }
+    .profile-circle { width: 290px; height: 290px; }
+    .profile-img { width: 240px; height: 290px; }
+    .profile-badge { width: 62px; height: 62px; right: 2%; }
+    main { padding: 45px 5%; }
+    .wallpaper-grid { grid-template-columns: 1fr; }
+    .gallery-header h2 { font-size: 28px; }
+    .about { padding: 50px 7%; }
+    .preview-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <a href="#" class="logo">
+        <img src="https://piyushpps99.github.io/piyushpps99/pw1.jpg" alt="TPS Logo" class="logo-img">
+        <span>Wall<span class="logo-accent">Pix</span></span>
+    </a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#gallery">Explore</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <button id="favoritesShortcut" class="nav-fav">
+        ♡ Favorites
+    </button>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <p class="tag">✦ PRESENTED BY THAKUR PIYUSH SINGH</p>
+
+        <h1>
+            Make Your Screen
+            <span>Extraordinary.</span>
+        </h1>
+
+        <p class="description">
+            Discover beautiful, high-quality wallpapers
+            for your phone and desktop. Explore nature,
+            space, architecture, neon and much more.
+        </p>
+
+        <a href="#gallery" class="hero-btn">
+            Explore Wallpapers →
+        </a>
+
+        <div class="hero-stats">
+            <div>
+                <h3 id="totalCountStat">60</h3>
+                <p>HD Wallpapers</p>
+            </div>
+
+            <div>
+                <h3>06</h3>
+                <p>Categories</p>
+            </div>
+
+            <div>
+                <h3>4K/HD</h3>
+                <p>Quality</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="profile-area">
+
+        <div class="profile-circle"></div>
+
+        <div class="profile-badge">
+            <img src="https://piyushpps99.github.io/piyushpps99/pw1.jpg" alt="TPS Emblem">
+        </div>
+
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJFEvjUNcgEdBgO6BAA8soA4UFOcnN2GAe5zWGLhZdoQ&s=10"
+             alt="Thakur Piyush Singh"
+             class="profile-img">
+
+        <div class="profile-label">
+            <span class="online-dot"></span>
+            <div>
+                <h3>Thakur Piyush Singh</h3>
+                <p>Creator of WallPix</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WALLPAPER GALLERY -->
+
+<main id="gallery">
+
+    <section class="gallery-header">
+
+        <div>
+            <p class="tag">OUR COLLECTION</p>
+            <h2>Explore Wallpapers<span>.</span></h2>
+            <p class="muted">Find something beautiful for your screen.</p>
+        </div>
+
+        <div class="search-box">
+            <span>⌕</span>
+            <input type="search" id="searchInput"
+                   placeholder="Search 60+ wallpapers (Ctrl + K)...">
+        </div>
+
+    </section>
+
+    <div class="categories" id="categoryRow">
+
+        <button class="category-chip active" data-category="All">All</button>
+        <button class="category-chip" data-category="Nature">Nature</button>
+        <button class="category-chip" data-category="Space">Space</button>
+        <button class="category-chip" data-category="Architecture">Architecture</button>
+        <button class="category-chip" data-category="Minimal">Minimal</button>
+        <button class="category-chip" data-category="Abstract">Abstract</button>
+        <button class="category-chip" data-category="Neon">Neon</button>
+
+    </div>
+
+    <div class="gallery-heading">
+        <h3><span id="resultsLabel" style="color:white;font-size:inherit;font-weight:700;margin:0;">Handpicked for you</span> <span id="resultsCount">(60)</span></h3>
+        <button id="favoritesOnly" class="favorite-filter">
+            ♡ Favorites
+        </button>
+    </div>
+
+    <div class="wallpaper-grid" id="wallpaperGrid"></div>
+
+    <div class="empty-state hidden" id="emptyState">
+        <h2>No Wallpapers Found</h2>
+        <p>Try another search or category.</p>
+        <button id="resetFilters">Show All</button>
+    </div>
+
+</main>
+
+<!-- ABOUT CREATOR -->
+
+<section class="about" id="about">
+
+    <div class="about-image">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx62jubtHMn35ly_bGnp-wqavqFPgYNWMyCDKAqTBk4w&s=10" alt="Thakur Piyush Singh">
+        <div class="about-logo-badge">
+            <img src="https://piyushpps99.github.io/piyushpps99/pw1.jpg" alt="TPS Brand Logo">
+        </div>
+    </div>
+
+    <div class="about-content">
+
+        <p class="tag">ABOUT THE CREATOR</p>
+
+        <h2>Designed with passion.<br>
+            Created for everyone.</h2>
+
+        <p>
+            WallPix is a wallpaper discovery platform
+            created to make your digital screens more
+            beautiful and inspiring.
+        </p>
+
+        <p>
+            Created and presented by
+            <strong>Thakur Piyush Singh</strong>,
+            WallPix brings together beautiful collections
+            with a clean and premium experience.
+        </p>
+
+        <div class="creator-signature">
+            — Thakur Piyush Singh
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <a href="#" class="logo">
+        <img src="https://piyushpps99.github.io/piyushpps99/pw1.jpg" alt="TPS Logo" class="logo-img">
+        <span>Wall<span class="logo-accent">Pix</span></span>
+    </a>
+
+    <p>Make every screen a little more you.</p>
+
+    <div class="footer-credit">
+        Created & Presented by
+        <strong>Thakur Piyush Singh</strong>
+    </div>
+
+    <small>© 2026 WallPix. All rights reserved.</small>
+
+</footer>
+
+<!-- PREVIEW MODAL -->
+
+<div class="modal hidden" id="previewModal">
+
+    <div class="modal-backdrop" data-close="true"></div>
+
+    <div class="preview-panel">
+
+        <button class="close-button" id="closePreview">×</button>
+
+        <img id="previewImage" src="" alt="Wallpaper preview">
+
+        <div class="preview-info">
+
+            <div>
+                <p id="previewCategory"></p>
+                <h3 id="previewTitle"></h3>
+            </div>
+
+            <div class="preview-actions">
+
+                <button id="previewFavorite">♡ Save</button>
+
+                <button id="previewDownload">↓ Download HD</button>
+
+            </div>
+
+        </div>
+
+        <p id="downloadMessage"></p>
+
+    </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// WALLPAPER DATABASE (60 HD WALLPAPERS)
+
+const wallpapers = [
+
+    // NATURE (12)
+    { title: "Mountain Paradise", category: "Nature", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600&q=85" },
+    { title: "Green Leaves", category: "Nature", image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&q=85" },
+    { title: "Ocean Waves", category: "Nature", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=85" },
+    { title: "Misty Pine Forest", category: "Nature", image: "https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600&q=85" },
+    { title: "Alpine Mirror Lake", category: "Nature", image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1600&q=85" },
+    { title: "Golden Sunset Valley", category: "Nature", image: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=1600&q=85" },
+    { title: "Snowy Peak Horizon", category: "Nature", image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&q=85" },
+    { title: "Emerald Waterfall", category: "Nature", image: "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=1600&q=85" },
+    { title: "Autumn Canyon Trail", category: "Nature", image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600&q=85" },
+    { title: "Sahara Red Dunes", category: "Nature", image: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1600&q=85" },
+    { title: "Turquoise Coastline", category: "Nature", image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1600&q=85" },
+    { title: "Crimson Mountain Dusk", category: "Nature", image: "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1600&q=85" },
+
+    // SPACE (10)
+    { title: "Starry Galaxy", category: "Space", image: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1600&q=85" },
+    { title: "Night Sky", category: "Space", image: "https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?w=1600&q=85" },
+    { title: "Orion Deep Nebula", category: "Space", image: "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1600&q=85" },
+    { title: "Milky Way Ridge", category: "Space", image: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1600&q=85" },
+    { title: "Earth From Orbit", category: "Space", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=85" },
+    { title: "Lunar Eclipse Glow", category: "Space", image: "https://images.unsplash.com/photo-1532693322450-2cb5c511067d?w=1600&q=85" },
+    { title: "Crimson Supernova", category: "Space", image: "https://images.unsplash.com/photo-1464802686167-b939a6910659?w=1600&q=85" },
+    { title: "Northern Lights Sky", category: "Space", image: "https://images.unsplash.com/photo-1483347756197-71ef80e95f73?w=1600&q=85" },
+    { title: "Cosmic Dust Cloud", category: "Space", image: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1600&q=85" },
+    { title: "Astronaut Horizon", category: "Space", image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1600&q=85" },
+
+    // ARCHITECTURE (10)
+    { title: "Modern Building", category: "Architecture", image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1600&q=85" },
+    { title: "City Lights", category: "Architecture", image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1600&q=85" },
+    { title: "Glass Skyscraper Spire", category: "Architecture", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=85" },
+    { title: "Spiral Concrete Stairs", category: "Architecture", image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1600&q=85" },
+    { title: "Tokyo Midnight Tower", category: "Architecture", image: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=1600&q=85" },
+    { title: "Golden Gate Fog", category: "Architecture", image: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=1600&q=85" },
+    { title: "Geometric Atrium Roof", category: "Architecture", image: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1600&q=85" },
+    { title: "Manhattan Twilight", category: "Architecture", image: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&q=85" },
+    { title: "Brutalist Shadow Lines", category: "Architecture", image: "https://images.unsplash.com/photo-1494526585095-c41746248156?w=1600&q=85" },
+    { title: "Futuristic Steel Dome", category: "Architecture", image: "https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?w=1600&q=85" },
+
+    // MINIMAL (10)
+    { title: "Minimal Design", category: "Minimal", image: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=1600&q=85" },
+    { title: "Pastel Horizon Calm", category: "Minimal", image: "https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?w=1600&q=85" },
+    { title: "Monochrome Fog Peak", category: "Minimal", image: "https://images.unsplash.com/photo-1499346030926-9a72daac6c63?w=1600&q=85" },
+    { title: "Clean White Arches", category: "Minimal", image: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1600&q=85" },
+    { title: "Solitary Desert Tree", category: "Minimal", image: "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1600&q=85" },
+    { title: "Matte Black Geometry", category: "Minimal", image: "https://images.unsplash.com/photo-1557683316-973673baf926?w=1600&q=85" },
+    { title: "Soft Gradient Mist", category: "Minimal", image: "https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=1600&q=85" },
+    { title: "Silent Ocean Horizon", category: "Minimal", image: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=1600&q=85" },
+    { title: "Nordic Snow Plain", category: "Minimal", image: "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=1600&q=85" },
+    { title: "Shadow & Concrete", category: "Minimal", image: "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=1600&q=85" },
+
+    // ABSTRACT (10)
+    { title: "Abstract Art", category: "Abstract", image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=1600&q=85" },
+    { title: "Liquid Chrome Waves", category: "Abstract", image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1600&q=85" },
+    { title: "Crimson Silk Flow", category: "Abstract", image: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=1600&q=85" },
+    { title: "Iridescent Glass Prism", category: "Abstract", image: "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=1600&q=85" },
+    { title: "Obsidian Gold Foil", category: "Abstract", image: "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=1600&q=85" },
+    { title: "3D Velvet Ribbon", category: "Abstract", image: "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=1600&q=85" },
+    { title: "Ultraviolet Smoke", category: "Abstract", image: "https://images.unsplash.com/photo-1567095761054-7a02e69e5c43?w=1600&q=85" },
+    { title: "Acrylic Marble Swirl", category: "Abstract", image: "https://images.unsplash.com/photo-1543857778-c4a1a3e0b2eb?w=1600&q=85" },
+    { title: "Dark Mesh Topography", category: "Abstract", image: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=1600&q=85" },
+    { title: "Electric Oil Spectrum", category: "Abstract", image: "https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=1600&q=85" },
+
+    // NEON (8)
+    { title: "Cyberpunk Rain Alley", category: "Neon", image: "https://images.unsplash.com/photo-1515630278258-407f66498911?w=1600&q=85" },
+    { title: "Red Neon Street", category: "Neon", image: "https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=1600&q=85" },
+    { title: "Synthwave Grid Sunset", category: "Neon", image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1600&q=85" },
+    { title: "Midnight Sports Coupe", category: "Neon", image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600&q=85" },
+    { title: "Laser Tunnel Pulse", category: "Neon", image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1600&q=85" },
+    { title: "Shinjuku Glow Signs", category: "Neon", image: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=1600&q=85" },
+    { title: "Crimson Gaming Rig", category: "Neon", image: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=1600&q=85" },
+    { title: "Hologram City Rain", category: "Neon", image: "https://images.unsplash.com/photo-1514565131-fce0801e5785?w=1600&q=85" }
+
+];
+
+const grid = document.getElementById("wallpaperGrid");
+const search = document.getElementById("searchInput");
+const categoryButtons = document.querySelectorAll(".category-chip");
+
+const modal = document.getElementById("previewModal");
+const previewImage = document.getElementById("previewImage");
+
+let selectedCategory = "All";
+let favorites = JSON.parse(localStorage.getItem("wallpix_favorites") || "[]");
+let favoritesMode = false;
+let currentWallpaper = null;
+
+document.getElementById("totalCountStat").textContent = wallpapers.length + "+";
+
+// TOAST MESSAGE
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2000);
+
+}
+
+// DISPLAY WALLPAPERS
+
+function displayWallpapers() {
+
+    grid.innerHTML = "";
+
+    const keyword = search.value.toLowerCase().trim();
+
+    const filtered = wallpapers.filter(item => {
+
+        const matchesCategory =
+            selectedCategory === "All" ||
+            item.category === selectedCategory;
+
+        const matchesSearch =
+            item.title.toLowerCase().includes(keyword) ||
+            item.category.toLowerCase().includes(keyword);
+
+        const matchesFavorite =
+            !favoritesMode ||
+            favorites.includes(item.title);
+
+        return matchesCategory &&
+               matchesSearch &&
+               matchesFavorite;
+
+    });
+
+    document.getElementById("resultsLabel").textContent =
+        favoritesMode ? "Your Favorites" : (selectedCategory === "All" ? "Handpicked for you" : selectedCategory + " Wallpapers");
+
+    document.getElementById("resultsCount").textContent = `(${filtered.length})`;
+
+    document.getElementById("favoritesOnly").classList.toggle("active", favoritesMode);
+
+    document.getElementById("emptyState").classList.toggle(
+        "hidden",
+        filtered.length !== 0
+    );
+
+    filtered.forEach(item => {
+
+        const isFavorite = favorites.includes(item.title);
+
+        const card = document.createElement("article");
+        card.className = "wallpaper-card";
+
+        const img = document.createElement("img");
+        img.src = item.image;
+        img.alt = item.title;
+        img.loading = "lazy";
+
+        img.addEventListener("click", () => openPreview(item));
+
+        const info = document.createElement("div");
+        info.className = "card-info";
+
+        const details = document.createElement("div");
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const category = document.createElement("p");
+        category.textContent = item.category;
+
+        details.append(title, category);
+
+        const favoriteButton = document.createElement("button");
+
+        favoriteButton.textContent = isFavorite ? "♥" : "♡";
+        favoriteButton.title = isFavorite ? "Remove from favorites" : "Save to favorites";
+
+        favoriteButton.addEventListener("click", () => {
+            toggleFavorite(item);
+        });
+
+        info.append(details, favoriteButton);
+        card.append(img, info);
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+// CATEGORY FILTER
+
+categoryButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        categoryButtons.forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+        button.classList.add("active");
+
+        selectedCategory = button.dataset.category;
+        favoritesMode = false;
+
+        displayWallpapers();
+
+    });
+
+});
+
+// SEARCH
+
+search.addEventListener("input", displayWallpapers);
+
+// FAVORITES
+
+function toggleFavorite(item) {
+
+    if (favorites.includes(item.title)) {
+
+        favorites = favorites.filter(
+            title => title !== item.title
+        );
+
+        showToast("Removed from favorites");
+
+    } else {
+
+        favorites.push(item.title);
+
+        showToast("Added to favorites");
+
+    }
+
+    localStorage.setItem("wallpix_favorites", JSON.stringify(favorites));
+
+    displayWallpapers();
+
+    if (currentWallpaper?.title === item.title) {
+        updatePreviewFavorite();
+    }
+
+}
+
+function showFavorites() {
+
+    favoritesMode = !favoritesMode;
+
+    displayWallpapers();
+
+    document.getElementById("gallery").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+document.getElementById("favoritesShortcut").onclick = showFavorites;
+document.getElementById("favoritesOnly").onclick = showFavorites;
+
+// PREVIEW
+
+function openPreview(item) {
+
+    currentWallpaper = item;
+
+    previewImage.src = item.image;
+
+    document.getElementById("previewTitle").textContent =
+        item.title;
+
+    document.getElementById("previewCategory").textContent =
+        item.category;
+
+    document.getElementById("downloadMessage").textContent = "";
+
+    updatePreviewFavorite();
+
+    modal.classList.remove("hidden");
+
+}
+
+function updatePreviewFavorite() {
+
+    const button = document.getElementById("previewFavorite");
+
+    const saved = favorites.includes(currentWallpaper.title);
+
+    button.textContent = saved ? "♥ Saved" : "♡ Save";
+
+}
+
+document.getElementById("previewFavorite").onclick = () => {
+
+    if (currentWallpaper) {
+        toggleFavorite(currentWallpaper);
+    }
+
+};
+
+// CLOSE PREVIEW
+
+function closePreview() {
+    modal.classList.add("hidden");
+}
+
+document.getElementById("closePreview").onclick = closePreview;
+
+modal.addEventListener("click", event => {
+
+    if (event.target.dataset.close === "true") {
+        closePreview();
+    }
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closePreview();
+    }
+
+    if ((event.ctrlKey || event.metaKey) &&
+        event.key.toLowerCase() === "k") {
+
+        event.preventDefault();
+        search.focus();
+
+    }
+
+});
+
+// DOWNLOAD WALLPAPER
+
+document.getElementById("previewDownload").onclick = async () => {
+
+    if (!currentWallpaper) return;
+
+    const button = document.getElementById("previewDownload");
+    const message = document.getElementById("downloadMessage");
+
+    button.disabled = true;
+    button.textContent = "Downloading...";
+
+    try {
+
+        const response = await fetch(currentWallpaper.image);
+
+        if (!response.ok) {
+            throw new Error("Download failed");
+        }
+
+        const blob = await response.blob();
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download =
+            currentWallpaper.title.replace(/\s+/g, "-") + "-WallPix-HD.jpg";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+        message.textContent = "HD Wallpaper downloaded successfully!";
+
+    } catch (error) {
+
+        message.textContent =
+            "Opening full-resolution image in new tab.";
+
+        window.open(currentWallpaper.image, "_blank");
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "↓ Download HD";
+
+    }
+
+};
+
+// RESET FILTERS
+
+document.getElementById("resetFilters").onclick = () => {
+
+    search.value = "";
+    selectedCategory = "All";
+    favoritesMode = false;
+
+    categoryButtons.forEach(btn => {
+
+        btn.classList.toggle(
+            "active",
+            btn.dataset.category === "All"
+        );
+
+    });
+
+    displayWallpapers();
+
+};
+
+// INITIALIZE
+
+displayWallpapers();
+
+</script>
+
+</body>
+</html>
