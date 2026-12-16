@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WallPix | Download Android App</title>
+
+<link rel="icon" href="logo.png">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090909;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    border-bottom: 1px solid #252525;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+}
+
+.nav-btn {
+    text-decoration: none;
+    color: white;
+    border: 1px solid #ff3030;
+    padding: 12px 22px;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.nav-btn:hover {
+    background: #ff3030;
+}
+
+/* HERO SECTION */
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.app-icon img {
+    width: 125px;
+    height: 125px;
+    object-fit: contain;
+    border-radius: 25px;
+    box-shadow: 0 0 35px #ff303044;
+}
+
+.tag {
+    color: #ff3030;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 68px);
+    margin: 22px 0;
+    line-height: 1.15;
+}
+
+.hero h1 span {
+    color: #ff3030;
+}
+
+.description {
+    color: #aaa;
+    max-width: 570px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+/* DOWNLOAD BUTTON */
+
+.download-btn {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 18px 42px;
+    background: linear-gradient(135deg, #ff3030, #b50000);
+    border-radius: 40px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
+    box-shadow: 0 5px 25px #ff303044;
+}
+
+.download-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 35px #ff303077;
+}
+
+.note {
+    color: #777;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* FEATURES */
+
+.features {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.features h2,
+.install h2 {
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.features h2 span {
+    color: #ff3030;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    padding: 30px 18px;
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    border-color: #ff3030;
+    transform: translateY(-7px);
+}
+
+.feature-card h3 {
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: #aaa;
+    line-height: 1.7;
+}
+
+/* INSTALLATION */
+
+.install {
+    text-align: center;
+    padding: 65px 8%;
+}
+
+.steps {
+    max-width: 550px;
+    margin: auto;
+    padding: 25px;
+    background: #151515;
+    border-radius: 18px;
+    text-align: left;
+}
+
+.steps p {
+    color: #bbb;
+    padding: 12px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #252525;
+    text-align: center;
+    padding: 35px 15px;
+    color: #888;
+}
+
+.footer-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.footer-logo img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+footer p {
+    margin: 10px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 500px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-btn {
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 65px 18px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features,
+    .install {
+        padding: 45px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <div class="logo">
+        <img src="logo.png" alt="WallPix Logo">
+        <span>WallPix</span>
+    </div>
+
+    <a href="#download" class="nav-btn">
+        Download App
+    </a>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="app-icon">
+        <img src="logo.png" alt="WallPix App Icon">
+    </div>
+
+    <p class="tag"><i>BY THAKUR PIYUSH SINGH....</i></p>
+
+    <h1>
+        Discover Beautiful<br>
+        <span>Wallpapers</span>
+    </h1>
+
+    <p class="description">
+        Transform your smartphone with stunning HD wallpapers.
+        Explore Nature, Minimal, Architecture, Space and Abstract
+        wallpapers with WallPix.
+    </p>
+
+    <!-- APK DOWNLOAD -->
+
+    <div id="download">
+
+        <a href="WallPix.apk"
+           class="download-btn"
+           download="WallPix.apk"
+           onclick="startDownload()">
+
+            ⬇ Download WallPix APK
+        </a>
+
+    </div>
+
+    <p class="note" id="downloadStatus">
+        Android Application | APK Download
+    </p>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+    <h2>Why Choose <span>WallPix?</span></h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <h3>🖼 HD Wallpapers</h3>
+            <p>Enjoy beautiful high-quality wallpapers.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>❤️ Favorites</h3>
+            <p>Save your favorite wallpapers easily.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🔍 Smart Search</h3>
+            <p>Find wallpapers according to your choice.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📥 Easy Download</h3>
+            <p>Download wallpapers directly to your device.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- INSTALLATION -->
+
+<section class="install">
+
+    <h2>How to Install WallPix?</h2>
+
+    <div class="steps">
+
+        <p>01. Click the Download WallPix APK button.</p>
+
+        <p>02. Wait for the APK download to finish.</p>
+
+        <p>03. Open the downloaded APK file.</p>
+
+        <p>04. Allow installation if Android asks.</p>
+
+        <p>05. Install and enjoy WallPix!</p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+        <img src="logo.png" alt="WallPix Logo">
+        <h3>WallPix</h3>
+    </div>
+
+    <p>Beautiful Wallpapers. Unlimited Creativity.</p>
+
+    <p>© 2026 WallPix. All Rights Reserved.</p>
+	<marquee> DEVELOPED BY THAKUR PIYUSH SINGH....</marquee>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function startDownload() {
+
+    const status =
+        document.getElementById("downloadStatus");
+
+    status.textContent =
+        "Your WallPix APK download is starting...";
+
+    setTimeout(function() {
+
+        status.textContent =
+            "Thank you for downloading WallPix!";
+
+    }, 2000);
+
+}
+
+</script>
+
+</body>
+</html>
+
