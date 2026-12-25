@@ -1,807 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Computer Fundamentals – Complete Study Notes</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap');
-
-    :root {
-      --primary: #4f46e5;
-      --primary-dark: #3730a3;
-      --secondary: #06b6d4;
-      --accent: #8b5cf6;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --dark: #0f172a;
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --text: #1e293b;
-      --text-light: #64748b;
-      --border: #e2e8f0;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Inter', 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
-      background-size: 400% 400%;
-      animation: gradientBG 18s ease infinite;
-      color: var(--text);
-      line-height: 1.7;
-      min-height: 100vh;
-    }
-
-    @keyframes gradientBG {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    /* Floating decorative shapes */
-    .bg-shapes {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      z-index: -1;
-      pointer-events: none;
-    }
-    .shape {
-      position: absolute;
-      border-radius: 50%;
-      opacity: 0.15;
-      filter: blur(40px);
-    }
-    .shape1 { width: 400px; height: 400px; background: #f472b6; top: -100px; left: -100px; }
-    .shape2 { width: 300px; height: 300px; background: #38bdf8; bottom: 10%; right: -50px; }
-    .shape3 { width: 250px; height: 250px; background: #a78bfa; top: 40%; left: 60%; }
-
-    /* Header */
-    header {
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(12px);
-      color: white;
-      padding: 1.8rem 2rem;
-      text-align: center;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    header h1 {
-      font-family: 'Poppins', sans-serif;
-      font-size: 2.4rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      background: linear-gradient(90deg, #a5b4fc, #67e8f9, #c4b5fd);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.4rem;
-    }
-    header p {
-      font-size: 1.05rem;
-      opacity: 0.9;
-      font-weight: 300;
-    }
-
-    /* Container */
-    .container {
-      max-width: 1100px;
-      margin: 2.5rem auto;
-      padding: 0 1.5rem;
-    }
-
-    /* TOC Card */
-    .toc {
-      background: var(--card-bg);
-      border-radius: 20px;
-      padding: 2rem;
-      margin-bottom: 2.5rem;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
-      border: 1px solid rgba(255,255,255,0.4);
-    }
-    .toc h2 {
-      font-family: 'Poppins', sans-serif;
-      font-size: 1.6rem;
-      color: var(--primary);
-      margin-bottom: 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-    .toc-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-    }
-    .toc a {
-      display: block;
-      padding: 0.85rem 1.1rem;
-      background: linear-gradient(135deg, #f0f9ff, #e0e7ff);
-      border-radius: 12px;
-      text-decoration: none;
-      color: var(--dark);
-      font-weight: 500;
-      transition: all 0.25s ease;
-      border: 1px solid transparent;
-    }
-    .toc a:hover {
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      color: white;
-      transform: translateY(-3px);
-      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
-    }
-
-    /* Unit Section */
-    .unit {
-      background: var(--card-bg);
-      border-radius: 20px;
-      padding: 2.2rem;
-      margin-bottom: 2.5rem;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-      border: 1px solid rgba(255,255,255,0.5);
-      position: relative;
-      overflow: hidden;
-    }
-    .unit::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 6px;
-      height: 100%;
-      background: linear-gradient(to bottom, var(--primary), var(--secondary));
-    }
-    .unit-title {
-      font-family: 'Poppins', sans-serif;
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 1.5rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 3px solid #c7d2fe;
-    }
-
-    /* Subsection */
-    .subsection {
-      margin-bottom: 2rem;
-    }
-    .subsection h3 {
-      font-size: 1.3rem;
-      color: #4338ca;
-      margin-bottom: 0.8rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .subsection h4 {
-      font-size: 1.1rem;
-      color: #6366f1;
-      margin: 1.2rem 0 0.6rem;
-    }
-    .subsection p {
-      margin-bottom: 0.8rem;
-      color: #334155;
-    }
-
-    /* Key Point Box */
-    .key-point {
-      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-      border-left: 5px solid var(--success);
-      padding: 1rem 1.3rem;
-      border-radius: 0 12px 12px 0;
-      margin: 1.2rem 0;
-      font-weight: 500;
-      color: #065f46;
-    }
-
-    /* Tables */
-    .table-wrapper {
-      overflow-x: auto;
-      margin: 1.2rem 0;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: white;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    th {
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      color: white;
-      padding: 0.9rem 1rem;
-      text-align: left;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    td {
-      padding: 0.85rem 1rem;
-      border-bottom: 1px solid #f1f5f9;
-      color: #334155;
-    }
-    tr:nth-child(even) {
-      background: #f8fafc;
-    }
-    tr:hover {
-      background: #eef2ff;
-    }
-
-    /* Lists */
-    ul, ol {
-      margin: 0.8rem 0 0.8rem 1.5rem;
-    }
-    li {
-      margin-bottom: 0.45rem;
-      color: #334155;
-    }
-
-    /* Code / Pseudo-code */
-    .code-block {
-      background: #0f172a;
-      color: #e2e8f0;
-      padding: 1.2rem 1.4rem;
-      border-radius: 12px;
-      font-family: 'Courier New', monospace;
-      font-size: 0.92rem;
-      overflow-x: auto;
-      margin: 1rem 0;
-      line-height: 1.5;
-      box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
-    }
-
-    /* Feature cards */
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.2rem;
-      margin: 1.2rem 0;
-    }
-    .feature-card {
-      background: white;
-      border-radius: 14px;
-      padding: 1.3rem;
-      border: 1px solid #e2e8f0;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-    }
-    .feature-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 25px rgba(79, 70, 229, 0.15);
-      border-color: #a5b4fc;
-    }
-    .feature-card h4 {
-      color: var(--primary);
-      margin-bottom: 0.5rem;
-      font-size: 1.05rem;
-    }
-
-    /* Badge */
-    .badge {
-      display: inline-block;
-      padding: 0.25rem 0.7rem;
-      border-radius: 50px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      margin-right: 0.4rem;
-    }
-    .badge-blue { background: #dbeafe; color: #1d4ed8; }
-    .badge-green { background: #d1fae5; color: #047857; }
-    .badge-purple { background: #ede9fe; color: #6d28d9; }
-    .badge-orange { background: #ffedd5; color: #c2410c; }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 2.5rem 1rem;
-      color: white;
-      font-weight: 300;
-      background: rgba(15, 23, 42, 0.7);
-      backdrop-filter: blur(8px);
-      margin-top: 2rem;
-    }
-    footer p {
-      font-size: 1.1rem;
-      margin-bottom: 0.4rem;
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      header h1 { font-size: 1.7rem; }
-      .unit { padding: 1.5rem; }
-      .unit-title { font-size: 1.4rem; }
-    }
-
-    /* Smooth scroll */
-    html { scroll-behavior: smooth; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Fundamentals & Emerging Technologies | Exam Notes</title>
+<style>
+:root{--bg:#f4f7fb;--ink:#172033;--muted:#5d6b82;--navy:#14213d;--blue:#2563eb;--cyan:#0891b2;--purple:#7048e8;--line:#e2e8f0;--card:#fff;--soft:#eaf2ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#111c38,#174a78 60%,#087e8b);color:white;padding:48px 20px 42px}
+.hero{max-width:1100px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.75rem;color:#b9e8ff;font-weight:700}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.12;margin:10px 0}.hero p{max-width:760px;color:#e0efff;margin:12px 0 0}
+.pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid #ffffff55;border-radius:30px;padding:6px 12px;font-size:.82rem}
+.layout{max-width:1100px;margin:26px auto;padding:0 18px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px}
+nav{position:sticky;top:16px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 24px #1720330a}
+nav strong{display:block;margin:0 0 10px;color:var(--navy)}nav a{display:block;text-decoration:none;color:var(--muted);padding:7px 9px;border-radius:8px;font-size:.92rem}nav a:hover{background:var(--soft);color:var(--blue)}
+main{min-width:0}.intro,.unit,.revision{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px;box-shadow:0 8px 24px #17203308}
+.unit{scroll-margin-top:18px}.unit-head{display:flex;align-items:center;gap:13px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.unit-no{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:var(--soft);color:var(--blue);font-weight:800}
+h2{font-size:1.45rem;margin:0;color:var(--navy)}h3{font-size:1.08rem;color:#1e4b78;margin:22px 0 8px}p{margin:7px 0}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini{background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:14px}.mini b{color:#1d4674}
+.tip{border-left:4px solid var(--cyan);background:#ecfbff;padding:12px 15px;border-radius:8px;margin:14px 0}.exam{border-left:4px solid #e6a23c;background:#fff8e8;padding:12px 15px;border-radius:8px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:#edf4ff;color:#1d4674}
+ul{padding-left:21px;margin:7px 0}li{margin:4px 0}.tag{display:inline-block;background:#eef2ff;color:#5140a8;border-radius:6px;padding:2px 7px;font-size:.78rem;font-weight:700}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}nav{position:static}.grid{grid-template-columns:1fr}.intro,.unit,.revision{padding:18px}}
+@media print{body{background:white}.layout{display:block}nav{display:none}.unit,.intro,.revision{box-shadow:none;break-inside:avoid}header{background:#183b63!important;print-color-adjust:exact}}
+</style>
 </head>
 <body>
-  <div class="bg-shapes">
-    <div class="shape shape1"></div>
-    <div class="shape shape2"></div>
-    <div class="shape shape3"></div>
-  </div>
+<header><div class="hero">
+<div class="eyebrow">MCA • Computer Fundamentals</div>
+<h1>Computer Fundamentals &<br>Emerging Technologies</h1>
+<p>Simple-English notes for all five units. Learn the meaning, key points, examples and exam tricks without difficult words.</p>
+<div class="pills"><span class="pill">5 Units</span><span class="pill">Quick Revision</span><span class="pill">Exam Focused</span><span class="pill">Simple English</span></div>
+</div></header>
+<div class="layout">
+<nav><strong>Quick Navigation</strong>
+<a href="#u1">Unit I · Computer Basics</a><a href="#u2">Unit II · OS & Networks</a><a href="#u3">Unit III · Internet & IoT</a><a href="#u4">Unit IV · Blockchain & Cloud</a><a href="#u5">Unit V · Emerging Tech</a><a href="#revision">Last-Minute Revision</a>
+</nav>
+<main>
+<section class="intro"><h2>How to prepare for the exam</h2>
+<p>For a 5-mark answer, write: <b>Definition → 4–5 key points → Example → Advantage or limitation.</b> For a difference question, use a table. Underline important keywords.</p>
+<div class="tip"><b>Golden rule:</b> First learn the one-line meaning of every topic. Then remember its types, features and one example.</div>
+</section>
 
-  <header>
-    <h1>COMPUTER FUNDAMENTALS</h1>
-    <p>Complete Study Notes • All Topics Explained in Simple English</p>
-  </header>
+<section class="unit" id="u1"><div class="unit-head"><div class="unit-no">01</div><div><h2>Introduction to Computer</h2><span class="muted">Computer, hardware, software, languages and problem solving</span></div></div>
+<h3>1. Computer: Definition</h3><p>A <b>computer</b> is an electronic device that accepts data, processes it according to instructions, stores it and gives useful information.</p>
+<div class="tip"><b>Quick trick — IPO:</b> Input → Process → Output. Storage is also an important function.</div>
+<h3>2. Hardware and Software</h3><div class="grid">
+<div class="mini"><b>Hardware</b><p>The physical parts of a computer that we can touch.</p><p><i>Examples:</i> keyboard, mouse, monitor, CPU, printer.</p></div>
+<div class="mini"><b>Software</b><p>A set of programs or instructions that tells hardware what to do.</p><p><i>Examples:</i> Windows, Chrome, MS Word.</p></div></div>
+<h3>3. Main hardware components</h3>
+<table><tr><th>Component</th><th>Simple meaning and examples</th></tr>
+<tr><td>Input devices</td><td>Send data to a computer. Examples: keyboard, mouse, scanner, microphone, webcam, touchscreen.</td></tr>
+<tr><td>Output devices</td><td>Show the result. Examples: monitor, printer, speaker, projector.</td></tr>
+<tr><td>CPU</td><td>Central Processing Unit; it processes instructions and controls computer operations. It includes the ALU, Control Unit and registers.</td></tr>
+<tr><td>Primary memory</td><td>Main memory directly used by the CPU. RAM is temporary/volatile; ROM is generally permanent/non-volatile.</td></tr>
+<tr><td>Secondary memory</td><td>Long-term storage. Examples: HDD, SSD, pen drive, memory card, CD/DVD.</td></tr></table>
+<div class="tip"><b>Memory trick:</b> Primary = working memory; Secondary = long-term storage. RAM forgets data when power is off; ROM keeps its contents.</div>
+<h3>4. Types of software</h3><div class="grid">
+<div class="mini"><b>System software</b><p>Runs and manages the computer and its hardware. Examples: operating system, device drivers, utility programs.</p></div>
+<div class="mini"><b>Application software</b><p>Helps users perform a particular task. Examples: MS Word, Excel, Photoshop, web browser.</p></div></div>
+<h3>5. Computer languages</h3><p>A computer language is a way to write instructions for a computer.</p>
+<ul><li><b>Machine language:</b> instructions in binary digits (0 and 1).</li><li><b>Assembly language:</b> uses short codes such as ADD and MOV.</li><li><b>High-level language:</b> easier for humans to read, such as C, C++ and Python.</li></ul>
+<table><tr><th>Translator</th><th>How it works</th></tr><tr><td>Compiler</td><td>Translates the whole program into machine code before execution; reports errors after compilation.</td></tr><tr><td>Interpreter</td><td>Translates and executes the program step by step, usually stopping when it finds an error.</td></tr><tr><td>Assembler</td><td>Converts assembly language into machine code.</td></tr></table>
+<div class="exam"><b>Exam trick:</b> Compiler = whole program; Interpreter = line by line; Assembler = assembly to machine code.</div>
+<h3>6. Problem solving and algorithm</h3><p><b>Problem solving</b> means finding a clear method to solve a problem. An <b>algorithm</b> is a finite, step-by-step procedure to solve a problem.</p>
+<b>Characteristics of a good algorithm</b><ul><li>Input: accepts zero or more inputs.</li><li>Output: produces at least one result.</li><li>Definiteness: every step is clear.</li><li>Finiteness: ends after a limited number of steps.</li><li>Effectiveness: steps are simple and possible to perform.</li></ul>
+<p><b>Limitations:</b> writing a detailed algorithm can take time; very complex problems may need many steps; an algorithm is not itself executable code.</p>
+<h3>7. Pseudocode: conditions and loops</h3><p><b>Pseudocode</b> is a simple, language-independent way to write program steps using ordinary words and programming-style statements.</p>
+<div class="mini"><b>IF–ELSE condition</b><pre>IF marks >= 40 THEN
+   PRINT "Pass"
+ELSE
+   PRINT "Fail"
+END IF</pre></div>
+<div class="mini"><b>FOR loop</b><pre>FOR i = 1 TO 5
+   PRINT i
+END FOR</pre></div>
+<div class="mini"><b>WHILE loop</b><pre>WHILE count <= 5
+   PRINT count
+   count = count + 1
+END WHILE</pre></div>
+<div class="tip"><b>Remember:</b> IF makes a decision. FOR repeats a known number of times. WHILE repeats while a condition is true.</div>
+</section>
 
-  <div class="container">
+<section class="unit" id="u2"><div class="unit-head"><div class="unit-no">02</div><div><h2>Operating System & Computer Network</h2><span class="muted">Managing computer resources and connecting devices</span></div></div>
+<h3>1. Operating System (OS)</h3><p>An <b>operating system</b> is system software that acts as a bridge between the user, applications and computer hardware.</p>
+<h3>Functions of an OS</h3><ul><li><b>Process management:</b> manages running programs.</li><li><b>Memory management:</b> gives and frees memory.</li><li><b>File management:</b> creates, stores and organizes files.</li><li><b>Device management:</b> controls devices such as printers.</li><li><b>Security:</b> protects data and controls access.</li><li><b>User interface:</b> lets users interact with the computer.</li></ul>
+<h3>2. Types and classification of OS</h3>
+<table><tr><th>Type</th><th>Meaning</th><th>Example / idea</th></tr>
+<tr><td>Batch OS</td><td>Processes a group of jobs together.</td><td>Payroll processing</td></tr><tr><td>Time-sharing</td><td>Shares CPU time among users or tasks.</td><td>Multi-user systems</td></tr><tr><td>Multiprogramming</td><td>Keeps multiple programs in memory to use CPU efficiently.</td><td>Several programs ready</td></tr><tr><td>Multitasking</td><td>Allows a user to work with multiple tasks.</td><td>Browser + music player</td></tr><tr><td>Real-time OS</td><td>Responds within a required time limit.</td><td>Industrial control</td></tr><tr><td>Distributed OS</td><td>Coordinates multiple connected computers.</td><td>Networked systems</td></tr><tr><td>Mobile OS</td><td>Designed for mobile devices.</td><td>Android, iOS</td></tr></table>
+<h3>3. Command-based and GUI-based OS</h3><div class="grid"><div class="mini"><b>CLI / Command-based</b><p>User types text commands. It can be fast and lightweight but commands must be learned. Example: command-line shell.</p></div><div class="mini"><b>GUI / Graphical</b><p>User works with windows, icons, menus and a pointer. It is easier for beginners. Example: Microsoft Windows desktop.</p></div></div>
+<h3>4. Computer network</h3><p>A <b>computer network</b> is a group of connected computers and devices that share data and resources.</p>
+<h3>Types of network</h3><table><tr><th>Type</th><th>Coverage</th><th>Example</th></tr><tr><td>LAN</td><td>Small area</td><td>Home, office, college lab</td></tr><tr><td>MAN</td><td>City or large campus</td><td>City-wide network</td></tr><tr><td>WAN</td><td>Large geographical area</td><td>Internet, bank branches</td></tr></table>
+<h3>5. Data communication</h3><p>Data communication is the exchange of data between two or more devices through a communication medium.</p><p><b>Five basic elements:</b> Sender, Receiver, Message, Transmission medium and Protocol (rules).</p>
+<h3>6. Network topologies</h3><div class="grid">
+<div class="mini"><b>Bus</b><p>All devices share one main cable. Simple, but a main cable failure can stop the network.</p></div>
+<div class="mini"><b>Star</b><p>All devices connect to a central hub or switch. Easy to manage; central-device failure affects the network.</p></div>
+<div class="mini"><b>Ring</b><p>Devices form a closed circle. Data travels around the ring.</p></div>
+<div class="mini"><b>Mesh</b><p>Devices have many interconnections. Reliable but costly and complex.</p></div>
+<div class="mini"><b>Tree</b><p>Devices are arranged in levels, like branches of a tree.</p></div>
+<div class="mini"><b>Hybrid</b><p>Combination of two or more topologies.</p></div></div>
+<div class="tip"><b>Quick trick:</b> LAN = Local, MAN = Metropolitan/city, WAN = Wide/world. Star = central point; Bus = one backbone cable.</div>
+</section>
 
-    <!-- Table of Contents -->
-    <div class="toc">
-      <h2>📑 Table of Contents</h2>
-      <div class="toc-grid">
-        <a href="#unit1">Unit I – Introduction to Computer</a>
-        <a href="#unit2">Unit II – OS & Computer Networks</a>
-        <a href="#unit3">Unit III – Internet & IoT</a>
-        <a href="#unit4">Unit IV – Blockchain & Cloud</a>
-        <a href="#unit5">Unit V – Emerging Technologies</a>
-      </div>
-    </div>
+<section class="unit" id="u3"><div class="unit-head"><div class="unit-no">03</div><div><h2>Internet & Internet of Things (IoT)</h2><span class="muted">Online services, web tools and connected smart devices</span></div></div>
+<h3>1. Internet: Definition and overview</h3><p>The <b>Internet</b> is a worldwide network of connected computer networks that communicate using standard protocols such as TCP/IP.</p>
+<h3>2. Basic architecture and working</h3><p>A simple Internet connection works like this: your device connects through a router and Internet Service Provider (ISP); data travels through networks and routers to a server; the server sends a response back.</p>
+<div class="tip"><b>Web page example:</b> Type a website address → browser finds the server using DNS → sends a request → server returns page data → browser displays the page.</div>
+<h3>3. Internet services</h3><table><tr><th>Service</th><th>Simple meaning</th></tr><tr><td>WWW</td><td>World Wide Web: linked web pages and resources accessed through a browser.</td></tr><tr><td>FTP</td><td>File Transfer Protocol: transfers files between computers.</td></tr><tr><td>Telnet</td><td>Text-based remote login service; not secure by modern standards.</td></tr><tr><td>Gopher</td><td>An older menu-based system for finding and accessing documents.</td></tr><tr><td>E-mail</td><td>Electronic mail used to send and receive messages and attachments.</td></tr></table>
+<h3>4. Search engines and web browsers</h3><div class="grid"><div class="mini"><b>Search engine</b><p>Finds web pages based on keywords. Examples: Google, Bing.</p></div><div class="mini"><b>Web browser</b><p>Software used to open and view websites. Examples: Chrome, Firefox, Edge.</p></div></div>
+<div class="exam"><b>Exam difference:</b> Google Search is a search engine; Google Chrome is a browser.</div>
+<h3>5. Internet of Things (IoT)</h3><p><b>IoT</b> is a system of physical objects connected to the Internet that collect and exchange data using sensors and software.</p>
+<h3>Sensors: meaning, types and features</h3><p>A <b>sensor</b> detects a change in the environment and converts it into a signal or data.</p>
+<table><tr><th>Sensor type</th><th>What it detects</th><th>Example</th></tr><tr><td>Temperature</td><td>Heat or temperature</td><td>Smart thermostat</td></tr><tr><td>Humidity</td><td>Moisture in air</td><td>Weather station</td></tr><tr><td>Motion / PIR</td><td>Movement</td><td>Automatic light</td></tr><tr><td>Light</td><td>Light intensity</td><td>Automatic brightness</td></tr><tr><td>Pressure</td><td>Pressure or force</td><td>Tyre pressure monitor</td></tr><tr><td>Gas</td><td>Specific gases</td><td>Gas leakage alarm</td></tr><tr><td>Proximity</td><td>Nearby object</td><td>Phone screen sensor</td></tr></table>
+<p><b>Good sensor features:</b> accuracy, sensitivity, suitable range, fast response, reliability and low power use.</p>
+<h3>6. Smart cities and Industrial IoT</h3><div class="grid"><div class="mini"><b>Smart City</b><p>Uses connected technology to improve city services. Examples: smart traffic lights, smart meters, waste monitoring, public safety and smart parking.</p></div><div class="mini"><b>Industrial IoT (IIoT)</b><p>Uses connected sensors and machines in factories and industries. Examples: machine monitoring, predictive maintenance, quality control and energy monitoring.</p></div></div>
+<div class="tip"><b>Quick trick:</b> IoT = Things + Sensors + Internet + Data. Smart city serves citizens; IIoT improves industrial work.</div>
+</section>
 
-    <!-- UNIT I -->
-    <section class="unit" id="unit1">
-      <h2 class="unit-title">UNIT I : Introduction to Computer</h2>
+<section class="unit" id="u4"><div class="unit-head"><div class="unit-no">04</div><div><h2>Blockchain, Cryptocurrencies & Cloud Computing</h2><span class="muted">Digital records, digital money and online computing resources</span></div></div>
+<h3>1. Blockchain: definition</h3><p><b>Blockchain</b> is a shared digital record in which information is stored in groups called blocks. Blocks are linked using cryptography, making past records difficult to change.</p>
+<h3>How blockchain works</h3><ol><li>A user requests a transaction.</li><li>The network checks and validates it.</li><li>Valid transactions are grouped into a block.</li><li>The block is linked to the earlier chain.</li><li>Participants update their copies of the record.</li></ol>
+<h3>Features</h3><ul><li><b>Distributed:</b> copies can be held by many participants.</li><li><b>Transparency:</b> permitted participants can inspect records.</li><li><b>Security:</b> cryptography helps protect records.</li><li><b>Traceability:</b> transactions can be tracked.</li><li><b>Hard to alter:</b> changing accepted history is difficult.</li></ul>
+<h3>Limitations</h3><ul><li>Some blockchain networks use high energy.</li><li>Transactions may be slow or costly.</li><li>Rules and regulations can vary.</li><li>Errors in smart contracts can create risks.</li><li>Some systems are difficult to scale.</li></ul>
+<h3>Applications</h3><p>Supply-chain tracking, digital identity, record management, cross-border payments, asset tracking and smart contracts.</p>
+<div class="exam"><b>Remember:</b> Blockchain is the record-keeping technology; cryptocurrency is one possible use of it. Not every blockchain application uses cryptocurrency.</div>
+<h3>2. Cryptocurrency</h3><p>A <b>cryptocurrency</b> is a digital asset that uses cryptography to secure transactions. Many cryptocurrencies use a blockchain to record transactions.</p>
+<p><b>Applications / use cases:</b> digital transfers, online payments where accepted, investment or trading, and some blockchain-based applications. Its value can change sharply, and legal treatment differs by country.</p>
+<h3>3. Cloud computing</h3><p><b>Cloud computing</b> means using computing services such as servers, storage, databases and software over the Internet instead of managing all resources on your own computer.</p>
+<h3>Nature and benefits</h3><ul><li>On-demand access to resources.</li><li>Can increase or decrease resources as needed (scalability).</li><li>Access from different locations through the Internet.</li><li>Less need to buy and maintain physical servers.</li><li>Can support backup, collaboration and faster deployment.</li></ul>
+<h3>Cloud service models</h3><table><tr><th>Model</th><th>What you get</th><th>Simple example</th></tr><tr><td>IaaS</td><td>Virtual servers, storage and networking.</td><td>Rent a virtual machine.</td></tr><tr><td>PaaS</td><td>Platform to build and run applications.</td><td>Deploy an app without managing the server.</td></tr><tr><td>SaaS</td><td>Ready-to-use software over the Internet.</td><td>Web-based email or office app.</td></tr></table>
+<h3>Major cloud providers and services</h3><table><tr><th>Provider</th><th>Examples of services</th></tr><tr><td>Amazon Web Services (AWS)</td><td>EC2 (virtual servers), S3 (object storage), RDS (managed databases), Lambda (serverless computing).</td></tr><tr><td>Google Cloud</td><td>Compute Engine, Cloud Storage, BigQuery, Google Kubernetes Engine.</td></tr><tr><td>Microsoft Azure</td><td>Azure Virtual Machines, Blob Storage, Azure SQL, Azure Functions.</td></tr><tr><td>IBM Cloud</td><td>Virtual servers, cloud storage, databases, AI and hybrid-cloud services.</td></tr></table>
+<div class="tip"><b>Quick trick:</b> IaaS = Infrastructure, PaaS = Platform, SaaS = Software. Cloud = computing resources through the Internet.</div>
+</section>
 
-      <div class="subsection">
-        <h3>1.1 Definition of Computer</h3>
-        <p>A computer is an electronic machine that takes data (<strong>input</strong>), processes it according to instructions (<strong>program</strong>), and gives useful results (<strong>output</strong>). It can store large amounts of data and work very fast with high accuracy.</p>
-        <div class="key-point">
-          <strong>Key Point:</strong> Computer = Input + Process + Output + Storage. It follows the <strong>IPO cycle</strong> (Input-Process-Output).
-        </div>
-        <p>A computer has two main parts: <strong>Hardware</strong> (physical parts you can touch) and <strong>Software</strong> (programs and instructions that tell the hardware what to do).</p>
-      </div>
+<section class="unit" id="u5"><div class="unit-head"><div class="unit-no">05</div><div><h2>Emerging Technologies</h2><span class="muted">New technologies, features, uses and limitations</span></div></div>
+<p><b>Emerging technologies</b> are new or rapidly developing technologies that can change the way people live, learn and work.</p>
+<h3>1. Augmented Reality (AR)</h3><p>AR adds digital objects, text or information to the real-world view.</p><p><b>Features:</b> combines real and digital content; often works through a phone or smart glasses; interactive and context-aware.</p><p><b>Uses:</b> navigation, education, shopping previews, maintenance and games. <b>Limitations:</b> device cost, battery use, privacy concerns and limited accuracy in some environments.</p>
+<h3>2. Virtual Reality (VR)</h3><p>VR creates a computer-generated environment that a user can explore, usually with a headset.</p><p><b>Features:</b> immersive 3D experience, head tracking and interaction.</p><p><b>Uses:</b> gaming, training, education, design and virtual tours. <b>Limitations:</b> cost, motion sickness, need for equipment and isolation from the real environment.</p>
+<div class="exam"><b>AR vs VR:</b> AR adds digital content to the real world. VR replaces the real view with a virtual environment.</div>
+<h3>3. Grid computing</h3><p>Grid computing connects the resources of many computers to work together on a large task.</p><p><b>Features:</b> distributed resources, parallel work and shared processing power. <b>Uses:</b> scientific research, weather modelling and large calculations. <b>Limitations:</b> network dependence, coordination difficulty and security concerns.</p>
+<h3>4. Green computing</h3><p>Green computing means designing, using and disposing of computers in ways that reduce harm to the environment.</p><p><b>Features:</b> energy efficiency, less electronic waste and responsible recycling. <b>Uses:</b> energy-saving data centres, efficient devices and e-waste management. <b>Limitations:</b> initial cost, recycling challenges and need for awareness.</p>
+<h3>5. Big Data Analytics</h3><p>Big Data Analytics means examining very large and complex data to find patterns, trends and useful information.</p><p><b>5 Vs:</b> Volume (amount), Velocity (speed), Variety (different forms), Veracity (quality/trust) and Value (usefulness).</p><p><b>Uses:</b> healthcare research, banking fraud detection, shopping recommendations, transport and business decisions. <b>Limitations:</b> privacy risks, security, poor data quality, cost and need for skilled people.</p>
+<h3>6. Quantum Computing</h3><p>Quantum computing uses quantum bits (qubits) and quantum principles to process information in a different way from classical computers.</p><p><b>Features:</b> qubits, superposition and entanglement. It may help with selected complex problems.</p><p><b>Uses:</b> research in chemistry, material science, optimization and cryptography. <b>Limitations:</b> errors, fragile qubits, difficult cooling/control and high cost. It is not faster for every task.</p>
+<h3>7. Brain Computer Interface (BCI)</h3><p>A <b>Brain Computer Interface</b> is a system that measures brain signals and translates them into commands for a computer or device.</p><p><b>Features:</b> detects brain activity, processes signals and can support direct device control.</p><p><b>Uses:</b> assistive communication, movement support, rehabilitation and research. <b>Limitations:</b> accuracy, expensive equipment, privacy, safety and ethical concerns.</p>
+<div class="tip"><b>One-line memory map:</b> AR = adds to reality; VR = virtual world; Grid = many computers; Green = environment; Big Data = huge data; Quantum = qubits; BCI = brain signals.</div>
+</section>
 
-      <div class="subsection">
-        <h3>1.2 Computer Hardware Components</h3>
-        <p>Hardware means all the physical parts of a computer. You can see and touch them. Hardware is divided into four main groups: Input devices, Output devices, Central Processing Unit (CPU), and Memory (Primary and Secondary).</p>
-
-        <h4>1.2.1 Input Devices</h4>
-        <p>Input devices are tools that help us give data and instructions to the computer. They convert human actions into signals that the computer can understand.</p>
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr><th>Device</th><th>What it does</th><th>Example use</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Keyboard</td><td>Types letters, numbers and commands</td><td>Writing documents, coding</td></tr>
-              <tr><td>Mouse</td><td>Points, clicks and selects items on screen</td><td>Navigating Windows, drawing</td></tr>
-              <tr><td>Scanner</td><td>Converts paper documents or photos into digital form</td><td>Digitizing documents</td></tr>
-              <tr><td>Microphone</td><td>Captures sound and voice</td><td>Voice recording, speech input</td></tr>
-              <tr><td>Webcam</td><td>Captures live video and images</td><td>Video calls, online classes</td></tr>
-              <tr><td>Joystick / Gamepad</td><td>Controls movement in games</td><td>Playing video games</td></tr>
-              <tr><td>Touch Screen</td><td>Allows direct touch input on the display</td><td>Smartphones, ATMs</td></tr>
-              <tr><td>Barcode Reader</td><td>Reads barcodes on products</td><td>Shopping billing systems</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h4>1.2.2 Output Devices</h4>
-        <p>Output devices show or present the results after the computer processes the data. They convert digital signals back into a form humans can understand.</p>
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr><th>Device</th><th>What it does</th><th>Example use</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Monitor / Display</td><td>Shows text, images and videos on screen</td><td>Viewing documents, watching videos</td></tr>
-              <tr><td>Printer</td><td>Prints text and images on paper</td><td>Printing reports, photos</td></tr>
-              <tr><td>Speakers</td><td>Produce sound and music</td><td>Listening to music, alerts</td></tr>
-              <tr><td>Headphones</td><td>Private sound output</td><td>Personal listening</td></tr>
-              <tr><td>Projector</td><td>Projects large images on a wall or screen</td><td>Presentations, cinema</td></tr>
-              <tr><td>Plotter</td><td>Draws large graphs and designs</td><td>Engineering drawings</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h4>1.2.3 Central Processing Unit (CPU)</h4>
-        <p>The CPU is called the <strong>'brain'</strong> of the computer. It performs all calculations and controls all other parts. It has three main parts:</p>
-        <ul>
-          <li><strong>Arithmetic Logic Unit (ALU):</strong> Does all math (add, subtract, multiply, divide) and logical decisions (compare, AND, OR).</li>
-          <li><strong>Control Unit (CU):</strong> Controls the flow of data and instructions. It tells other parts what to do and when.</li>
-          <li><strong>Registers:</strong> Very small and very fast memory locations inside the CPU that hold data temporarily while processing.</li>
-        </ul>
-        <div class="key-point">
-          <strong>Key Point:</strong> CPU speed is measured in GHz (gigahertz). Higher GHz usually means faster processing. Modern CPUs have multiple cores (multi-core) so they can do many tasks at the same time.
-        </div>
-
-        <h4>1.2.4 Memory – Primary and Secondary</h4>
-        <p><strong>Primary Memory (Main Memory)</strong> – Fast but usually temporary (data is lost when power is off, except ROM).</p>
-        <ul>
-          <li><strong>RAM (Random Access Memory):</strong> Temporary memory. Programs and data currently in use stay here. More RAM = better multitasking.</li>
-          <li><strong>ROM (Read Only Memory):</strong> Permanent memory. Stores the basic startup instructions (BIOS/UEFI).</li>
-          <li><strong>Cache Memory:</strong> Extremely fast memory inside or near the CPU for frequently used data.</li>
-        </ul>
-        <p><strong>Secondary Memory (Storage)</strong> – Permanent storage. Data stays even when the computer is turned off.</p>
-        <ul>
-          <li><strong>Hard Disk Drive (HDD):</strong> Spinning magnetic disks. Large capacity, cheaper, slower.</li>
-          <li><strong>Solid State Drive (SSD):</strong> Flash memory chips. Much faster, more expensive per GB.</li>
-          <li><strong>USB Flash Drive / Pen Drive, Optical Disks, Memory Cards</strong></li>
-        </ul>
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr><th>Type</th><th>Speed</th><th>Volatility</th><th>Capacity</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Cache</td><td>Very Fast</td><td>Volatile</td><td>KB to few MB</td></tr>
-              <tr><td>RAM</td><td>Fast</td><td>Volatile</td><td>GBs</td></tr>
-              <tr><td>SSD</td><td>Medium-Fast</td><td>Non-volatile</td><td>GBs to TBs</td></tr>
-              <tr><td>HDD</td><td>Slower</td><td>Non-volatile</td><td>TBs</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <h3>1.3 Computer Software Components</h3>
-        <p>Software is a set of programs and instructions that tell the hardware what to do. Without software, hardware is useless. Software is divided into two main types:</p>
-
-        <h4>1.3.1 System Software</h4>
-        <ul>
-          <li><strong>Operating System (OS):</strong> Windows, macOS, Linux, Android, iOS – manages files, memory, devices and user interface.</li>
-          <li><strong>Device Drivers:</strong> Allow the OS to communicate with hardware devices.</li>
-          <li><strong>Utility Programs:</strong> Antivirus, disk cleanup, backup tools, file compressors.</li>
-          <li><strong>Firmware:</strong> Software permanently stored on hardware chips (like BIOS).</li>
-        </ul>
-
-        <h4>1.3.2 Application Software</h4>
-        <ul>
-          <li>Word Processors (MS Word, Google Docs)</li>
-          <li>Spreadsheets (MS Excel, Google Sheets)</li>
-          <li>Presentation Software (PowerPoint, Google Slides)</li>
-          <li>Web Browsers (Chrome, Firefox, Edge)</li>
-          <li>Media Players, Games, Design tools, Accounting software, Databases</li>
-        </ul>
-        <div class="key-point">
-          <strong>Key Point:</strong> System software makes the computer work. Application software helps users do useful work.
-        </div>
-      </div>
-
-      <div class="subsection">
-        <h3>1.4 Computer Languages</h3>
-        <p>Computers understand only machine language (0s and 1s). Humans write programs in higher-level languages.</p>
-        <ul>
-          <li><strong>Machine Language:</strong> Only 0s and 1s. Directly understood by CPU.</li>
-          <li><strong>Assembly Language:</strong> Uses short codes (mnemonics) like ADD, MOV. Needs an Assembler.</li>
-          <li><strong>High-Level Languages:</strong> Python, Java, C++, JavaScript. Need Compiler or Interpreter.</li>
-        </ul>
-
-        <h4>Compiler vs Interpreter</h4>
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr><th>Feature</th><th>Compiler</th><th>Interpreter</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Translation</td><td>Whole program at once</td><td>Line by line</td></tr>
-              <tr><td>Output</td><td>Creates executable file</td><td>No executable file</td></tr>
-              <tr><td>Speed of execution</td><td>Faster</td><td>Slower</td></tr>
-              <tr><td>Error detection</td><td>After full scan</td><td>At the line of error</td></tr>
-              <tr><td>Examples</td><td>C, C++, Go</td><td>Python, JS, Ruby</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <h3>1.5 Problem Solving Concepts & Algorithms</h3>
-        <p>An <strong>Algorithm</strong> is a clear, step-by-step set of instructions to solve a problem or complete a task. It is written in simple language (or pseudo-code) before writing actual program code.</p>
-
-        <h4>Characteristics of a Good Algorithm</h4>
-        <ul>
-          <li><strong>Input:</strong> Takes zero or more inputs</li>
-          <li><strong>Output:</strong> Produces at least one output</li>
-          <li><strong>Definiteness:</strong> Each step must be clear and unambiguous</li>
-          <li><strong>Finiteness:</strong> Must finish after a limited number of steps</li>
-          <li><strong>Effectiveness:</strong> Every step must be basic and possible to perform</li>
-          <li><strong>Generality:</strong> Should work for a class of problems</li>
-        </ul>
-
-        <h4>Conditions in Pseudo-code</h4>
-        <div class="code-block">
-IF age >= 18 THEN<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Print "You can vote"<br>
-ELSE<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Print "You cannot vote"<br>
-ENDIF
-        </div>
-
-        <h4>Loops in Pseudo-code</h4>
-        <div class="code-block">
-FOR i = 1 TO 5 DO<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Print i<br>
-ENDFOR
-        </div>
-        <div class="code-block">
-SET count = 1<br>
-WHILE count <= 5 DO<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Print count<br>
-&nbsp;&nbsp;&nbsp;&nbsp;count = count + 1<br>
-ENDWHILE
-        </div>
-        <div class="key-point">
-          Always make sure loops have a clear stopping condition, otherwise the program may run forever.
-        </div>
-      </div>
-    </section>
-
-    <!-- UNIT II -->
-    <section class="unit" id="unit2">
-      <h2 class="unit-title">UNIT II : Operating System & Computer Network</h2>
-
-      <div class="subsection">
-        <h3>2.1 Operating System</h3>
-        <p>An Operating System (OS) is the most important system software. It acts as a bridge between the user and the computer hardware. It manages all hardware resources and provides services so that application programs can run smoothly.</p>
-        <p><span class="badge badge-blue">Windows 11</span> <span class="badge badge-purple">macOS</span> <span class="badge badge-green">Linux</span> <span class="badge badge-orange">Android / iOS</span></p>
-
-        <h4>Functions of Operating System</h4>
-        <ul>
-          <li><strong>Process Management</strong> – Creates, schedules and terminates processes</li>
-          <li><strong>Memory Management</strong> – Allocates and frees RAM</li>
-          <li><strong>File Management</strong> – Organizes files and folders, controls access</li>
-          <li><strong>Device Management</strong> – Controls I/O devices through drivers</li>
-          <li><strong>Security & Protection</strong> – Passwords, permissions</li>
-          <li><strong>User Interface</strong> – CLI or GUI</li>
-          <li><strong>Networking</strong> – Manages network connections</li>
-        </ul>
-
-        <h4>Types of Operating Systems</h4>
-        <div class="feature-grid">
-          <div class="feature-card">
-            <h4>Batch OS</h4>
-            <p>Jobs collected in batches and processed one after another.</p>
-          </div>
-          <div class="feature-card">
-            <h4>Time-Sharing / Multitasking</h4>
-            <p>Multiple users/programs share CPU with time slices.</p>
-          </div>
-          <div class="feature-card">
-            <h4>Real-Time OS (RTOS)</h4>
-            <p>Responds within strict time limits (medical, aircraft).</p>
-          </div>
-          <div class="feature-card">
-            <h4>Distributed & Network OS</h4>
-            <p>Manages group of computers as one system.</p>
-          </div>
-        </div>
-
-        <h4>CLI vs GUI</h4>
-        <p><strong>Command Line Interface:</strong> Fast for experts, low resource usage, powerful automation. Hard for beginners.</p>
-        <p><strong>Graphical User Interface:</strong> Easy to learn, visual, user-friendly. Uses more memory and CPU.</p>
-      </div>
-
-      <div class="subsection">
-        <h3>2.2 Computer Network</h3>
-        <p>A Computer Network is a group of two or more computers connected together so they can share data, resources and communicate.</p>
-
-        <h4>Types of Networks</h4>
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr><th>Type</th><th>Full Form</th><th>Area Covered</th><th>Example</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>LAN</td><td>Local Area Network</td><td>Small area (home, office)</td><td>Home Wi-Fi, office network</td></tr>
-              <tr><td>MAN</td><td>Metropolitan Area Network</td><td>City or large campus</td><td>Cable TV, city Wi-Fi</td></tr>
-              <tr><td>WAN</td><td>Wide Area Network</td><td>Country / World</td><td>Internet, bank networks</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h4>Network Topologies</h4>
-        <ul>
-          <li><strong>Bus Topology</strong> – Single central cable. Simple but single point of failure.</li>
-          <li><strong>Star Topology</strong> – All devices connected to central hub/switch. Most common.</li>
-          <li><strong>Ring Topology</strong> – Closed loop. Failure of one device can affect whole network.</li>
-          <li><strong>Mesh Topology</strong> – Every device connected to every other. Highly reliable but expensive.</li>
-          <li><strong>Tree & Hybrid Topology</strong> – Combinations of the above.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- UNIT III -->
-    <section class="unit" id="unit3">
-      <h2 class="unit-title">UNIT III : Internet & Internet of Things</h2>
-
-      <div class="subsection">
-        <h3>3.1 Internet</h3>
-        <p>The Internet is a global network of millions of computers and devices connected together. It is often called the <strong>'network of networks'</strong>.</p>
-
-        <h4>Architecture & Functioning</h4>
-        <ul>
-          <li>Data is broken into small <strong>packets</strong> that travel independently.</li>
-          <li><strong>IP</strong> gives every device a unique address.</li>
-          <li><strong>TCP</strong> ensures reliable delivery of packets.</li>
-          <li><strong>DNS</strong> converts website names into IP addresses.</li>
-        </ul>
-
-        <h4>Basic Services</h4>
-        <ul>
-          <li><strong>WWW</strong> – World Wide Web (websites & pages)</li>
-          <li><strong>FTP</strong> – File Transfer Protocol</li>
-          <li><strong>E-mail</strong> – SMTP, POP3/IMAP</li>
-          <li><strong>Search Engines</strong> – Google, Bing, DuckDuckGo</li>
-          <li><strong>Web Browsers</strong> – Chrome, Firefox, Edge, Safari</li>
-        </ul>
-      </div>
-
-      <div class="subsection">
-        <h3>3.2 Internet of Things (IoT)</h3>
-        <p>IoT means connecting everyday physical objects to the internet so they can collect data, share data, and be controlled remotely.</p>
-        <p>Examples: Smart lights, smart thermostats, fitness bands, smart refrigerators, connected cars.</p>
-
-        <h4>Common Sensors</h4>
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr><th>Sensor Type</th><th>What it detects</th><th>Common use</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Temperature</td><td>Heat or cold</td><td>Smart AC, weather stations</td></tr>
-              <tr><td>Humidity</td><td>Moisture in air</td><td>Green houses, HVAC</td></tr>
-              <tr><td>Motion / PIR</td><td>Movement of people/objects</td><td>Security lights, alarms</td></tr>
-              <tr><td>Light (LDR)</td><td>Light intensity</td><td>Auto street lights</td></tr>
-              <tr><td>Proximity</td><td>Presence of nearby objects</td><td>Phones, parking sensors</td></tr>
-              <tr><td>Gas / Smoke</td><td>Harmful gases or smoke</td><td>Fire alarms, air quality</td></tr>
-              <tr><td>Accelerometer</td><td>Acceleration / tilt</td><td>Phones, fitness trackers</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h4>Smart Cities & IIoT</h4>
-        <p><strong>Smart City applications:</strong> Smart traffic lights, smart waste bins, smart street lighting, air quality monitoring, smart parking.</p>
-        <p><strong>Industrial IoT (IIoT):</strong> Predictive maintenance, higher productivity, better quality control, reduced energy use.</p>
-      </div>
-    </section>
-
-    <!-- UNIT IV -->
-    <section class="unit" id="unit4">
-      <h2 class="unit-title">UNIT IV : Blockchain, Cryptocurrencies & Cloud Computing</h2>
-
-      <div class="subsection">
-        <h3>4.1 Blockchain</h3>
-        <p>Blockchain is a special kind of database (distributed ledger) that stores information in blocks linked together using cryptography. Once data is recorded, it is very hard to change. It is decentralized.</p>
-
-        <div class="feature-grid">
-          <div class="feature-card">
-            <h4>Decentralization</h4>
-            <p>No central authority. Data stored on many nodes.</p>
-          </div>
-          <div class="feature-card">
-            <h4>Immutability</h4>
-            <p>Extremely difficult to change past records.</p>
-          </div>
-          <div class="feature-card">
-            <h4>Transparency</h4>
-            <p>Transactions visible to participants.</p>
-          </div>
-          <div class="feature-card">
-            <h4>Security</h4>
-            <p>Cryptographic hashing + digital signatures.</p>
-          </div>
-        </div>
-
-        <h4>Application Areas</h4>
-        <ul>
-          <li>Cryptocurrencies, Supply chain tracking, Digital identity</li>
-          <li>Voting systems, Smart contracts, Healthcare records</li>
-          <li>Banking and cross-border payments</li>
-        </ul>
-      </div>
-
-      <div class="subsection">
-        <h3>4.2 Cryptocurrencies</h3>
-        <p>Digital or virtual currency that uses cryptography for security. Usually works on blockchain. Not issued by any central bank. Bitcoin was the first.</p>
-        <p><strong>Use cases:</strong> Digital payments, Investment / Store of value, Remittances, DeFi, NFTs, Micropayments & gaming.</p>
-        <div class="key-point">
-          Note: Cryptocurrencies are highly volatile and involve risk. Regulations differ by country.
-        </div>
-      </div>
-
-      <div class="subsection">
-        <h3>4.3 Cloud Computing</h3>
-        <p>Delivering computing services (servers, storage, databases, software) over the internet. You rent them and pay only for what you use.</p>
-
-        <h4>Main Benefits</h4>
-        <ul>
-          <li>Cost saving (pay-as-you-go)</li>
-          <li>Scalability & Accessibility</li>
-          <li>Reliability & Automatic updates</li>
-          <li>Professional security</li>
-        </ul>
-
-        <h4>Major Cloud Providers</h4>
-        <div class="feature-grid">
-          <div class="feature-card">
-            <h4>Amazon Web Services (AWS)</h4>
-            <p>EC2, S3, Lambda, RDS, CloudFront. Largest provider.</p>
-          </div>
-          <div class="feature-card">
-            <h4>Google Cloud Platform</h4>
-            <p>Strong in data analytics & ML. BigQuery, Kubernetes.</p>
-          </div>
-          <div class="feature-card">
-            <h4>Microsoft Azure</h4>
-            <p>Strong integration with Microsoft products. Popular with enterprises.</p>
-          </div>
-          <div class="feature-card">
-            <h4>IBM Cloud</h4>
-            <p>Focus on enterprise, hybrid cloud and AI (Watson).</p>
-          </div>
-        </div>
-        <p><strong>Service models:</strong> IaaS (Infrastructure), PaaS (Platform), SaaS (Software)</p>
-      </div>
-    </section>
-
-    <!-- UNIT V -->
-    <section class="unit" id="unit5">
-      <h2 class="unit-title">UNIT V : Emerging Technologies</h2>
-
-      <div class="subsection">
-        <h3>5.1 Augmented Reality (AR)</h3>
-        <p>Overlays digital information (images, text, 3D models) onto the real world through a camera or special glasses.</p>
-        <p><strong>Applications:</strong> Pokémon GO, IKEA furniture apps, navigation arrows, medical training, industrial maintenance, interactive education.</p>
-      </div>
-
-      <div class="subsection">
-        <h3>5.2 Virtual Reality (VR)</h3>
-        <p>Creates a completely computer-generated environment that replaces the real world. Users wear a VR headset.</p>
-        <p><strong>Applications:</strong> Gaming, virtual tourism, architectural walkthroughs, medical surgery training, military simulation, therapy, metaverse.</p>
-      </div>
-
-      <div class="subsection">
-        <h3>5.3 Grid Computing</h3>
-        <p>Connects many computers (often in different locations) to work together on large computational problems – creating a virtual supercomputer.</p>
-        <p><strong>Applications:</strong> Climate modeling, particle physics (CERN), drug discovery, weather forecasting, financial risk analysis.</p>
-      </div>
-
-      <div class="subsection">
-        <h3>5.4 Green Computing</h3>
-        <p>Designing, using and disposing of computers in an environmentally friendly way to reduce energy use and environmental impact.</p>
-        <p><strong>Practices:</strong> Energy-efficient hardware, virtualization, power management, recycling e-waste, renewable energy for data centers, paperless offices.</p>
-      </div>
-
-      <div class="subsection">
-        <h3>5.5 Big Data Analytics</h3>
-        <p>Examining extremely large and complex data sets to find patterns, trends and insights.</p>
-        <p><strong>The 5 Vs:</strong> Volume • Velocity • Variety • Veracity • Value</p>
-        <p><strong>Applications:</strong> Recommendation systems (Netflix, Amazon), fraud detection, healthcare diagnosis, traffic management, targeted marketing.</p>
-      </div>
-
-      <div class="subsection">
-        <h3>5.6 Quantum Computing</h3>
-        <p>Uses principles of quantum mechanics (superposition and entanglement). Instead of classical bits (0 or 1), it uses <strong>qubits</strong> that can be 0, 1, or both at the same time.</p>
-        <p><strong>Potential applications:</strong> Cryptography, drug & material discovery, financial modeling, optimization problems, AI research.</p>
-      </div>
-
-      <div class="subsection">
-        <h3>5.7 Brain Computer Interface (BCI)</h3>
-        <p>Creates a direct communication path between the human brain and an external device. Reads brain signals and converts them into commands.</p>
-        <p><strong>Applications:</strong> Helping paralyzed patients control wheelchairs or prosthetic limbs, communication for locked-in patients, gaming, brain research.</p>
-      </div>
-    </section>
-
-  </div>
-
-  <footer>
-    <p>✨ End of Notes — Designed for easy understanding and quick revision</p>
-    <p>Good luck with your studies!</p>
-  </footer>
-
-</body>
-</html>
+<section class="revision" id="revision"><h2>Last-Minute Exam Revision</h2>
+<table><tr><th>Topic</th><th>Remember this line</th></tr>
+<tr><td>Computer</td><td>Input → Process → Output → Storage</td></tr><tr><td>Hardware / Software</td><td>Touch / Instructions</td></tr><tr><td>CPU</td><td>ALU calculates; CU controls; registers hold quick data.</td></tr><tr><td>Compiler / Interpreter</td><td>Whole program / Step by step</td></tr><tr><td>Algorithm</td><td>Finite, clear, step-by-step solution.</td></tr><tr><td>Operating System</td><td>Bridge between user, applications and hardware.</td></tr><tr><td>LAN / MAN / WAN</td><td>Local / City / Wide area</td></tr><tr><td>WWW / FTP</td><td>Web pages / File transfer</td></tr><tr><td>IoT</td><td>Connected physical objects that collect and exchange data.</td></tr><tr><td>Blockchain</td><td>Linked blocks of shared digital records.</td></tr><tr><td>Cloud</td><td>Computing services over the Internet.</td></tr><tr><td>AR / VR</td><td>Adds digital content / Creates virtual world</td></tr><tr><td>Grid / Green</td><td>Many computers work together / Eco-friendly computing</td></tr><tr><td>Big Data / Quantum / BCI</td><td>Huge data / Qubits / Brain signals</td></tr></table>
+<h3>How to write a strong 5-mark answer</h3><ol><li>Start with a direct definition.</li><li>Explain 4 or 5 important points.</li><li>Add one real-life example.</li><li>Write one advantage and one limitation if relevant.</li><li>Use a small table or diagram where possible.</li></ol>
+<div class="exam"><b>Important:</b> These are revision notes in simple language. For exact university wording, diagrams and long answers, also follow your class notes and prescribed textbook.</div>
+</section>
+</main></div>
+<footer>Made for quick learning • Computer Fundamentals & Emerging Technologies</footer>
+</body></html>
