@@ -318,11 +318,12 @@
         }
 
         .hero-left .desc strong {
-            color: var(--text-primary);
+            color: red;
         }
 
         .hero-actions {
-            display: flex;
+              background: red;		
+            display: var(--text-secondary);
             gap: 2rem;
             align-items: center;
         }
@@ -332,7 +333,22 @@
             align-items: center;
             gap: 1.2rem;
             padding: 1.5rem 3.5rem;
-            background: var(--gradient-accent);
+            background:red;
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+
+.btn-third {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.5rem 3.5rem;
+            background: green;
             color: #fff;
             font-size: 1.5rem;
             font-weight: 600;
@@ -346,14 +362,18 @@
             transform: translateY(-3px);
             box-shadow: 0 15px 35px rgba(56, 189, 248, 0.4);
         }
+		.btn-third:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(56, 109, 200, 0.4);
+        }
 
         .btn-secondary {
             display: inline-flex;
             align-items: center;
             gap: 1.2rem;
             padding: 1.5rem 3.5rem;
-            background: rgba(255, 255, 255, 0.03);
-            color: var(--text-primary);
+            background: yellow;
+            color: black;
             border: 1px solid var(--glass-border);
             font-size: 1.5rem;
             font-weight: 600;
@@ -365,8 +385,14 @@
 
         .btn-secondary:hover {
             background: rgba(255, 255, 255, 0.08);
-            border-color: var(--primary-neon);
-            color: var(--primary-neon);
+            border-color: aqua;
+            color: blue;
+            transform: translateY(-3px);
+        }
+		 .btn-third:hover {
+            background: green);
+            border-color: aqua;
+            color: blue;
             transform: translateY(-3px);
         }
 
@@ -707,8 +733,9 @@
                         <p>Web development balances front-end visual user interfaces with back-end computational logic—connecting APIs, persistent databases, and security protocols to process data securely across modern devices.</p>
                     </div>
                     <div class="hero-actions">
-                        <a href="wallpixapk.html" class="btn-primary">WALLPIX APK <i class="fas fa-arrow-right"></i></a>
-                        <a href="download apk.html" ng-click="setActiveTab('about')" class="btn-secondary">Download APK</a>
+                        <a href="wallpixapk.html" class="btn-primary">WALLPIX APK <i class="fas fa-arrow-right"></i></a><br>
+                        <a href="download apk.html" ng-click="setActiveTab('about')" class="btn-secondary">Download WALLPIX-APK</a><br>
+						 <a href="ppsapk.html" ng-click="setActiveTab('about')" class="btn-third">Download Piyush Portfolio Apps</a>
                     </div>
                 </div>
 
@@ -806,7 +833,7 @@
                 $scope.isMobileMenuOpen = !$scope.isMobileMenuOpen;
             };
 
-            var titles = ["Full-Stack Developer.", "Web Architect.", "Software Engineer."];
+            var titles = ["App- Developer & Full-Stack Developer.",  "Software Enginner...."];
             var titleIndex = 0;
             var charIndex = 0;
             var isDeleting = false;
