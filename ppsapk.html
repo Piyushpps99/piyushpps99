@@ -1,15 +1,30 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>WallPix | Download Android App</title>
-
+<title>Thakur Piyush Singh | Portfolio & WallPix App</title>
 <link rel="icon" href="logo.png">
 
+<!-- Modern Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
+:root {
+    --bg-deep: #07090f;
+    --bg-card: rgba(17, 22, 34, 0.72);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-glow: rgba(255, 56, 76, 0.5);
+    --accent: #ff384c;
+    --accent-dark: #c9182b;
+    --accent-soft: rgba(255, 56, 76, 0.14);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -21,189 +36,388 @@ html {
 }
 
 body {
-    background: #090909;
-    color: white;
-    font-family: Arial, sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-deep);
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 56, 76, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 88% 75%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
+        linear-gradient(rgba(7, 9, 15, 0.84), rgba(7, 9, 15, 0.94)),
+        url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
 }
 
 /* NAVBAR */
-
 header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 18px 8%;
-    border-bottom: 1px solid #252525;
+    padding: 16px 8%;
+    background: rgba(7, 9, 15, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .logo {
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 25px;
-    font-weight: bold;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    text-decoration: none;
 }
 
 .logo img {
-    width: 43px;
-    height: 43px;
-    object-fit: contain;
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+}
+
+.logo span em {
+    font-style: normal;
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a:not(.nav-btn) {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.25s;
+}
+
+.nav-links a:not(.nav-btn):hover {
+    color: var(--text-primary);
 }
 
 .nav-btn {
     text-decoration: none;
-    color: white;
-    border: 1px solid #ff3030;
-    padding: 12px 22px;
-    border-radius: 30px;
-    transition: .3s;
+    color: #fff;
+    background: var(--accent-soft);
+    border: 1px solid var(--border-glow);
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
 }
 
 .nav-btn:hover {
-    background: #ff3030;
+    background: var(--accent);
+    box-shadow: 0 0 20px rgba(255, 56, 76, 0.45);
+    transform: translateY(-1px);
 }
 
 /* HERO SECTION */
-
 .hero {
     text-align: center;
-    padding: 90px 20px;
+    padding: 90px 20px 70px;
+    max-width: 920px;
+    margin: auto;
+}
+
+.app-icon-wrap {
+    display: inline-block;
+    position: relative;
+    margin-bottom: 28px;
+}
+
+.app-icon-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    background: radial-gradient(circle, rgba(255, 56, 76, 0.35), transparent 70%);
+    border-radius: 36px;
+    z-index: 0;
+    filter: blur(12px);
 }
 
 .app-icon img {
-    width: 125px;
-    height: 125px;
-    object-fit: contain;
-    border-radius: 25px;
-    box-shadow: 0 0 35px #ff303044;
+    position: relative;
+    z-index: 1;
+    width: 112px;
+    height: 112px;
+    object-fit: cover;
+    border-radius: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
 }
 
-.tag {
-    color: #ff3030;
-    letter-spacing: 4px;
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-subtle);
+    color: #fca5a5;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
-    margin-top: 30px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.badge .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
 }
 
 .hero h1 {
-    font-size: clamp(40px, 7vw, 68px);
-    margin: 22px 0;
-    line-height: 1.15;
+    font-size: clamp(36px, 6vw, 62px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
 }
 
 .hero h1 span {
-    color: #ff3030;
+    background: linear-gradient(135deg, #ff6b7a 0%, #ff384c 50%, #f97316 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .description {
-    color: #aaa;
-    max-width: 570px;
-    margin: auto;
-    line-height: 1.8;
-    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 650px;
+    margin: 0 auto 28px;
+    font-size: 16.5px;
+    line-height: 1.75;
+}
+
+/* TECH STACK PILLS */
+.tech-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 36px;
+}
+
+.pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-subtle);
+    padding: 6px 14px;
+    border-radius: 999px;
 }
 
 /* DOWNLOAD BUTTON */
+.cta-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
 
 .download-btn {
-    display: inline-block;
-    margin-top: 35px;
-    padding: 18px 42px;
-    background: linear-gradient(135deg, #ff3030, #b50000);
-    border-radius: 40px;
-    color: white;
-    font-size: 18px;
-    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 36px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    border-radius: 999px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
     text-decoration: none;
-    transition: .3s;
-    box-shadow: 0 5px 25px #ff303044;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(255, 56, 76, 0.35);
 }
 
 .download-btn:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 35px #ff303077;
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(255, 56, 76, 0.55);
+}
+
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 28px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
 }
 
 .note {
-    color: #777;
+    color: var(--text-muted);
     font-size: 13px;
-    margin-top: 20px;
+    margin-top: 18px;
+    min-height: 20px;
+}
+
+/* SECTION HEADERS */
+.section-header {
+    text-align: center;
+    margin-bottom: 44px;
+}
+
+.section-header h2 {
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+}
+
+.section-header h2 span {
+    color: var(--accent);
+}
+
+.section-header p {
+    color: var(--text-secondary);
+    font-size: 15px;
 }
 
 /* FEATURES */
-
 .features {
-    padding: 65px 8%;
-    text-align: center;
-}
-
-.features h2,
-.install h2 {
-    font-size: 32px;
-    margin-bottom: 35px;
-}
-
-.features h2 span {
-    color: #ff3030;
+    padding: 70px 8%;
+    max-width: 1280px;
+    margin: auto;
 }
 
 .feature-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    gap: 22px;
 }
 
 .feature-card {
-    padding: 30px 18px;
-    background: #151515;
-    border: 1px solid #292929;
-    border-radius: 18px;
-    transition: .3s;
-}
-
-.feature-card:hover {
-    border-color: #ff3030;
-    transform: translateY(-7px);
-}
-
-.feature-card h3 {
-    margin-bottom: 15px;
-}
-
-.feature-card p {
-    color: #aaa;
-    line-height: 1.7;
-}
-
-/* INSTALLATION */
-
-.install {
-    text-align: center;
-    padding: 65px 8%;
-}
-
-.steps {
-    max-width: 550px;
-    margin: auto;
-    padding: 25px;
-    background: #151515;
-    border-radius: 18px;
+    padding: 30px 24px;
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    transition: all 0.3s ease;
     text-align: left;
 }
 
-.steps p {
-    color: #bbb;
-    padding: 12px;
-    line-height: 1.6;
+.feature-card:hover {
+    border-color: var(--border-glow);
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+}
+
+.icon-box {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(255, 56, 76, 0.25);
+    border-radius: 14px;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+/* INSTALLATION */
+.install {
+    padding: 70px 8% 90px;
+    max-width: 820px;
+    margin: auto;
+}
+
+.steps-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 22px;
+    padding: 18px 28px;
+}
+
+.step-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.step-item:last-child {
+    border-bottom: none;
+}
+
+.step-num {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: #fca5a5;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 56, 76, 0.3);
+}
+
+.step-item p {
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 500;
 }
 
 /* FOOTER */
-
 footer {
-    border-top: 1px solid #252525;
+    border-top: 1px solid var(--border-subtle);
+    background: rgba(5, 7, 12, 0.85);
     text-align: center;
-    padding: 35px 15px;
-    color: #888;
+    padding: 44px 20px;
+    color: var(--text-secondary);
 }
 
 .footer-logo {
@@ -211,208 +425,224 @@ footer {
     justify-content: center;
     align-items: center;
     gap: 12px;
-    margin-bottom: 15px;
-    color: white;
+    margin-bottom: 12px;
+    color: var(--text-primary);
 }
 
 .footer-logo img {
-    width: 38px;
-    height: 38px;
-    object-fit: contain;
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 10px;
 }
 
 footer p {
-    margin: 10px;
-    font-size: 13px;
+    margin: 6px 0;
+    font-size: 13.5px;
+}
+
+.dev-credit {
+    margin-top: 18px;
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #cbd5e1;
+    letter-spacing: 0.05em;
 }
 
 /* RESPONSIVE */
-
-@media(max-width: 800px) {
+@media (max-width: 960px) {
     .feature-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media(max-width: 500px) {
+@media (max-width: 600px) {
     header {
-        padding: 15px 5%;
+        padding: 14px 5%;
     }
-
-    .logo {
-        font-size: 21px;
+    .nav-links a:not(.nav-btn) {
+        display: none;
     }
-
     .nav-btn {
-        padding: 10px 13px;
-        font-size: 12px;
+        padding: 8px 16px;
+        font-size: 13px;
     }
-
     .hero {
-        padding: 65px 18px;
+        padding: 60px 18px 50px;
     }
-
     .feature-grid {
         grid-template-columns: 1fr;
     }
-
     .features,
     .install {
-        padding: 45px 6%;
+        padding: 50px 6%;
+    }
+    .steps-card {
+        padding: 12px 18px;
     }
 }
 </style>
 </head>
-
 <body>
 
 <!-- NAVBAR -->
-
 <header>
-    <div class="logo">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJFEvjUNcgEdBgO6BAA8soA4UFOcnN2GAe5zWGLhZdoQ&s=10" alt="WallPix Logo">
-        <span>ppsapk</span>
-    </div>
-
-    <a href="#download" class="nav-btn">
-        Download App
+    <a href="#" class="logo">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJFEvjUNcgEdBgO6BAA8soA4UFOcnN2GAe5zWGLhZdoQ&s=10" alt="PPS APK Logo">
+        <span>Pps<em>apk</em></span>
     </a>
+
+    <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#install">How to Install</a>
+        <a href="#download" class="nav-btn">Download App</a>
+    </nav>
 </header>
 
 <!-- HERO -->
-
 <section class="hero">
-
-    <div class="app-icon">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4abtX0zie0PhC9xwTx3TDwb9PhTUlPgU0M0Ro6dBP5A&s=10" alt="WallPix App Icon">
+    <div class="app-icon-wrap">
+        <div class="app-icon">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4abtX0zie0PhC9xwTx3TDwb9PhTUlPgU0M0Ro6dBP5A&s=10" alt="WallPix App Icon">
+        </div>
     </div>
 
-    <p class="tag"><i><h4>BY THAKUR PIYUSH SINGH....</h4></i></p>
+    <div>
+        <div class="badge">
+            <span class="dot"></span>
+            By Thakur Piyush Singh
+        </div>
+    </div>
 
-    <h5>
-        ALL ABOUT Driven by curiosity and iterative problem-solving, Piyush aspires <br>to become a Software Engineer, Full Stack Developer, or Cloud Architect.<br>
-        <span>Wallpapers</span>
-    </h5>
+    <h1>
+        Software Engineering,<br>
+        <span>Notes & WallPix</span> in One App
+    </h1>
 
     <p class="description">
-       <h4>Hosted on GitHub Pages (PPS99), his portfolio highlights proficiency in C, C++, Python, Java, React, Node.js, and SQL. He created WallPix,<br> a cross-platform wallpaper app, and founded PPSphere OTT, blending full-stack development with digital design.</h4>
-
-Career Goal
+        Driven by curiosity and iterative problem-solving, Piyush aspires to become a Software Engineer, Full Stack Developer, or Cloud Architect. Hosted on GitHub Pages (PPS99), his ecosystem blends <strong>WallPix</strong>—a cross-platform wallpaper app—with curated programming notes and <strong>PPSphere OTT</strong>.
     </p>
 
-    <!-- APK DOWNLOAD -->
+    <div class="tech-pills">
+        <span class="pill">C / C++</span>
+        <span class="pill">Python</span>
+        <span class="pill">Java</span>
+        <span class="pill">React</span>
+        <span class="pill">Node.js</span>
+        <span class="pill">SQL</span>
+        <span class="pill">DSA</span>
+    </div>
 
-    <div id="download">
-
-        <a href="pps.apk"
-           class="download-btn"
-           download="WallPix.apk"
-           onclick="startDownload()">
-
-            ⬇ Download Piyush Portfolio
+    <div class="cta-group" id="download">
+        <a href="pps1.apk" class="download-btn" download="pps1.apk" onclick="startDownload()">
+            ⬇ Download Portfolio APK
         </a>
-
+        <a href="#install" class="secondary-btn">
+            Installation Guide
+        </a>
     </div>
 
     <p class="note" id="downloadStatus">
-        Android Application | APK Download
+        Android Application • Direct APK Download
     </p>
-
 </section>
 
 <!-- FEATURES -->
-
-<section class="features">
-
-    <h2>Why Choose <span>APk</span></h2>
-
-    <div class="feature-grid">
-
-        <div class="feature-card">
-            <h3>🖼 About Internet of things</h3>
-            <p>Nature and Ecology</p>
-        </div>
-
-        <div class="feature-card">
-            <h3>❤️ Favorites</h3>
-            <p>Save your favorite Notes Like C,C++,Java,Python and DSA.</p>
-        </div>
-
-        <div class="feature-card">
-            <h3>🔍 Smart Search</h3>
-            <p>Find Your notes easily.</p>
-        </div>
-
-        <div class="feature-card">
-            <h3>📥 Easy Download</h3>
-            <p>Download  directly to your device.</p>
-        </div>
-
+<section class="features" id="features">
+    <div class="section-header">
+        <h2>Why Choose <span>This APK</span></h2>
+        <p>Everything you need for quick learning, clean design, and effortless access.</p>
     </div>
 
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="icon-box">🌐</div>
+            <h3>Internet of Things</h3>
+            <p>Explore structured resources covering IoT fundamentals, Nature, and Ecology concepts.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon-box">❤️</div>
+            <h3>Saved Favorites</h3>
+            <p>Bookmark and organize your go-to notes for C, C++, Java, Python, and Data Structures.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon-box">🔍</div>
+            <h3>Smart Search</h3>
+            <p>Quickly locate topics, code snippets, and revision notes without endless scrolling.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon-box">📥</div>
+            <h3>One-Tap Download</h3>
+            <p>Download notes and resources directly to your Android device for offline study.</p>
+        </div>
+    </div>
 </section>
 
 <!-- INSTALLATION -->
-
-<section class="install">
-
-    <h2>How to Install My Portfolio</h2>
-
-    <div class="steps">
-
-        <p>01. Click the Download Piyush Portfolio APK button.</p>
-
-        <p>02. Wait for the APK download to finish.</p>
-
-        <p>03. Open the downloaded APK file.</p>
-
-        <p>04. Allow installation if Android asks.</p>
-
-        <p>05. Install and Get Notes</p>
-
+<section class="install" id="install">
+    <div class="section-header">
+        <h2>How to <span>Install</span></h2>
+        <p>Get up and running on your Android device in five simple steps.</p>
     </div>
 
+    <div class="steps-card">
+        <div class="step-item">
+            <div class="step-num">01</div>
+            <p>Click the <strong>Download Portfolio APK</strong> button above.</p>
+        </div>
+        <div class="step-item">
+            <div class="step-num">02</div>
+            <p>Wait for the <code>pps.apk</code> file download to complete.</p>
+        </div>
+        <div class="step-item">
+            <div class="step-num">03</div>
+            <p>Tap the downloaded APK file from your notifications or File Manager.</p>
+        </div>
+        <div class="step-item">
+            <div class="step-num">04</div>
+            <p>Allow <em>Install from Unknown Sources</em> if Android prompts you.</p>
+        </div>
+        <div class="step-item">
+            <div class="step-num">05</div>
+            <p>Complete the installation, launch the app, and start exploring notes!</p>
+        </div>
+    </div>
 </section>
 
 <!-- FOOTER -->
-
 <footer>
-
     <div class="footer-logo">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4abtX0zie0PhC9xwTx3TDwb9PhTUlPgU0M0Ro6dBP5A&s=10" alt="WallPix Logo">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4abtX0zie0PhC9xwTx3TDwb9PhTUlPgU0M0Ro6dBP5A&s=10" alt="Piyush Portfolio Logo">
         <h3>Piyush Portfolio</h3>
     </div>
 
-    <p>Full Stack Developer, or Cloud Architect. Unlimited Creativity.</p>
+    <p>Full Stack Developer & Cloud Architect Aspirant • Unlimited Creativity.</p>
+    <p>© 2026 Piyush Portfolio. All Rights Reserved.</p>
 
-    <p>© 2026 Piyush Portfolio All Rights Reserved.</p>
-	<marquee> DEVELOPED BY THAKUR PIYUSH SINGH....</marquee>
-
+    <div class="dev-credit">DEVELOPED BY THAKUR PIYUSH SINGH</div>
 </footer>
 
 <!-- JAVASCRIPT -->
-
 <script>
-
 function startDownload() {
-
-    const status =
-        document.getElementById("downloadStatus");
-
-    status.textContent =
-        "Your WallPix APK download is starting...";
+    const status = document.getElementById("downloadStatus");
+    status.style.color = "#fca5a5";
+    status.textContent = "Your APK download is starting...";
 
     setTimeout(function() {
-
-        status.textContent =
-            "Thank you for downloading WallPix!";
-
-    }, 2000);
-
+        status.style.color = "#4ade80";
+        status.textContent = "✓ Thank you for downloading Piyush Portfolio!";
+    }, 1800);
 }
-
 </script>
 
 </body>
 </html>
-
