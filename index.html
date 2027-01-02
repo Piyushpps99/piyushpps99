@@ -1,869 +1,1269 @@
 <!DOCTYPE html>
 <html lang="en" ng-app="portfolioApp">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thakur Piyush Singh | Executive Portfolio</title>
-    
-    <!-- Font Awesome 6.4.0 & Google Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- AngularJS Framework Core -->
-    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
-
-    <style>
-        /* ==========================================================================
-           1. DESIGN SYSTEM & TOKENS
-           ========================================================================== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            text-decoration: none;
-            border: none;
-            outline: none;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        :root {
-            --bg-deep: #030712;
-            --bg-surface: rgba(17, 24, 39, 0.65);
-            --bg-surface-hover: rgba(31, 41, 55, 0.8);
-            --primary-neon: #38bdf8;
-            --secondary-neon: #818cf8;
-            --accent-green: #34d399;
-            --text-primary: #f9fafb;
-            --text-secondary: #9ca3af;
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --glass-border-glow: rgba(56, 189, 248, 0.35);
-            --gradient-accent: linear-gradient(135deg, #38bdf8 0%, #6366f1 50%, #a855f7 100%);
-            --font-mono: 'JetBrains Mono', monospace;
-        }
-
-        html {
-            font-size: 62.5%;
-            scroll-behavior: smooth;
-            overflow-x: hidden;
-        }
-
-        body {
-            background-color: var(--bg-deep);
-            background-image: 
-                radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.0) 0%, transparent 40%),
-                radial-gradient(circle at 85% 70%, rgba(99, 102, 241, 0.0) 0%, transparent 40%),
-                linear-gradient(rgba(3, 7, 18, 0.65), rgba(3, 7, 18, 0.7)),
-                url('ss11.jpg');
-            background-repeat: no-repeat;
-            background-position: center center;
-            background-size: cover;
-            background-attachment: fixed;
-            color: var(--text-primary);
-            min-height: 100vh;
-            line-height: 1.6;
-        }
-
-        /* Ambient Glow Elements */
-        .glow-bg {
-            position: fixed;
-            width: 400px;
-            height: 400px;
-            background: var(--gradient-accent);
-            filter: blur(140px);
-            opacity: 0.12;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        /* Generic Container Layout */
-        section {
-            min-height: 100vh;
-            padding: 14rem 8% 8rem;
-            max-width: 1400px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-
-        .section-header {
-            margin-bottom: 5rem;
-        }
-
-        .section-header .tag {
-            font-family: var(--font-mono);
-            font-size: 1.3rem;
-            color: var(--primary-neon);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            display: inline-flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.2rem;
-        }
-
-        .section-header .tag::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: var(--primary-neon);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--primary-neon);
-        }
-
-        .section-header h2 {
-            font-size: 3.8rem;
-            font-weight: 800;
-            letter-spacing: -1px;
-        }
-
-        .section-header h2 span {
-            background: var(--gradient-accent);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Glass Cards */
-        .glass-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .glass-card:hover {
-            border-color: var(--glass-border-glow);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(56, 189, 248, 0.1);
-        }
-
-        /* ==========================================================================
-           2. NAVIGATION BAR
-           ========================================================================== */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            padding: 1.8rem 6%;
-            background: rgba(3, 7, 18, 0.85);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            z-index: 1000;
-            border-bottom: 1px solid var(--glass-border);
-        }
-
-        .nav-wrapper {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-
-        .brand-logo {
-            display: flex;
-            align-items: center;
-            gap: 1.4rem;
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            letter-spacing: 0.5px;
-        }
-
-        .avatar-frame {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1.5px solid var(--primary-neon);
-            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
-            transition: transform 0.3s;
-        }
-
-        .avatar-frame:hover {
-            transform: scale(1.05);
-        }
-
-        .avatar-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            list-style: none;
-            gap: 3.5rem;
-        }
-
-        .nav-item a {
-            font-size: 1.4rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            transition: all 0.3s ease;
-            position: relative;
-            padding: 0.6rem 0;
-        }
-
-        .nav-item.active-nav a,
-        .nav-item a:hover {
-            color: var(--primary-neon);
-            text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
-        }
-
-        .nav-item::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--gradient-accent);
-            transition: width 0.3s ease;
-            border-radius: 2px;
-        }
-
-        .nav-item.active-nav::after {
-            width: 100%;
-        }
-
-        .hamburger {
-            display: none;
-            cursor: pointer;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .hamburger span {
-            width: 26px;
-            height: 2px;
-            background: var(--text-primary);
-            transition: 0.3s ease;
-        }
-
-        /* ==========================================================================
-           3. HERO SECTION
-           ========================================================================== */
-        .hero {
-            display: flex;
-            align-items: center;
-            min-height: 100vh;
-            padding: 14rem 8% 8rem;
-        }
-
-        .hero-layout {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 6rem;
-            align-items: center;
-            width: 100%;
-        }
-
-        .hero-left .code-badge {
-            font-family: var(--font-mono);
-            font-size: 1.3rem;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            padding: 0.6rem 1.6rem;
-            border-radius: 30px;
-            color: var(--primary-neon);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.8rem;
-            margin-bottom: 2.5rem;
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
-        }
-
-        .hero-left h1 {
-            font-size: 4.8rem;
-            font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: -1.5px;
-            margin-bottom: 2rem;
-        }
-
-        .hero-left h1 span.accent {
-            background: var(--gradient-accent);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-left h3 {
-            font-size: 2.4rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            margin-bottom: 2.5rem;
-            min-height: 3.5rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .hero-left h3 span.dynamic-text {
-            color: var(--primary-neon);
-            border-right: 2px solid var(--primary-neon);
-            padding-right: 4px;
-            animation: caretBlink 0.8s step-end infinite;
-        }
-
-        .hero-left .desc {
-            font-size: 1.5rem;
-            line-height: 1.8;
-            color: var(--text-secondary);
-            margin-bottom: 3.5rem;
-            max-width: 640px;
-        }
-
-        .hero-left .desc strong {
-            color: red;
-        }
-
-        .hero-actions {
-              background: red;		
-            display: var(--text-secondary);
-            gap: 2rem;
-            align-items: center;
-        }
-
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 1.2rem;
-            padding: 1.5rem 3.5rem;
-            background:red;
-            color: #fff;
-            font-size: 1.5rem;
-            font-weight: 600;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
-        }
-
-.btn-third {
-            display: inline-flex;
-            align-items: center;
-            gap: 1.2rem;
-            padding: 1.5rem 3.5rem;
-            background: green;
-            color: #fff;
-            font-size: 1.5rem;
-            font-weight: 600;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(56, 189, 248, 0.4);
-        }
-		.btn-third:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(56, 109, 200, 0.4);
-        }
-
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 1.2rem;
-            padding: 1.5rem 3.5rem;
-            background: yellow;
-            color: black;
-            border: 1px solid var(--glass-border);
-            font-size: 1.5rem;
-            font-weight: 600;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.3s;
-            backdrop-filter: blur(10px);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: aqua;
-            color: blue;
-            transform: translateY(-3px);
-        }
-		 .btn-third:hover {
-            background: green);
-            border-color: aqua;
-            color: blue;
-            transform: translateY(-3px);
-        }
-
-        /* Visual Dashboard Panel */
-        .hero-right-dashboard {
-            padding: 3.5rem;
-            border-radius: 24px;
-            border: 1px solid var(--glass-border);
-            background: linear-gradient(145deg, rgba(17, 24, 39, 0.75), rgba(3, 7, 18, 0.9));
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
-            position: relative;
-            backdrop-filter: blur(20px);
-        }
-
-        .dashboard-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2.5rem;
-            border-bottom: 1px solid var(--glass-border);
-            padding-bottom: 1.5rem;
-        }
-
-        .dots {
-            display: flex;
-            gap: 8px;
-        }
-
-        .dots span {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            display: inline-block;
-        }
-
-        .dots span:nth-child(1) { background: #ef4444; }
-        .dots span:nth-child(2) { background: #eab308; }
-        .dots span:nth-child(3) { background: #22c55e; }
-
-        .dashboard-header .status {
-            font-family: var(--font-mono);
-            font-size: 1.2rem;
-            color: var(--accent-green);
-            background: rgba(52, 211, 153, 0.1);
-            border: 1px solid rgba(52, 211, 153, 0.2);
-            padding: 0.4rem 1.2rem;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-        }
-
-        .pulse-dot {
-            width: 6px;
-            height: 6px;
-            background: var(--accent-green);
-            border-radius: 50%;
-            box-shadow: 0 0 8px var(--accent-green);
-            animation: pulse 1.5s infinite;
-        }
-
-        .stat-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.8rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
-        }
-
-        .stat-label {
-            font-size: 1.4rem;
-            color: var(--text-secondary);
-        }
-
-        .stat-value {
-            font-family: var(--font-mono);
-            font-size: 1.4rem;
-            color: var(--primary-neon);
-            font-weight: 500;
-        }
-
-        .dashboard-footer {
-            margin-top: 2.5rem;
-            padding-top: 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .social-media-links {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-        }
-
-        .social-media-links a {
-            width: 42px;
-            height: 42px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--glass-border);
-            color: var(--text-secondary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            transition: all 0.3s;
-        }
-
-        .social-media-links a:hover {
-            color: #fff;
-            background: var(--gradient-accent);
-            border-color: transparent;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
-        }
-
-        /* ==========================================================================
-           4. ABOUT & DISCIPLINES
-           ========================================================================== */
-        .about-layout {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 6rem;
-            align-items: start;
-        }
-
-        .about-bio p {
-            font-size: 1.5rem;
-            line-height: 1.8;
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-        }
-
-        .disciplines-container {
-            margin-top: 3.5rem;
-        }
-
-        .disciplines-container h3 {
-            font-size: 2rem;
-            color: var(--text-primary);
-            margin-bottom: 2rem;
-        }
-
-        .discipline-card {
-            background: var(--bg-surface);
-            padding: 2.2rem;
-            border-radius: 16px;
-            border: 1px solid var(--glass-border);
-            margin-bottom: 1.8rem;
-            transition: all 0.3s;
-        }
-
-        .discipline-card:hover {
-            border-color: var(--glass-border-glow);
-            transform: translateX(5px);
-        }
-
-        .discipline-card h4 {
-            font-size: 1.7rem;
-            color: var(--primary-neon);
-            margin-bottom: 0.8rem;
-            display: flex;
-            align-items: center;
-            gap: 1.2rem;
-        }
-
-        .discipline-card p {
-            font-size: 1.4rem;
-            line-height: 1.6;
-            color: var(--text-secondary);
-            margin-bottom: 0;
-        }
-
-        .timeline-container {
-            display: flex;
-            flex-direction: column;
-            gap: 2.5rem;
-        }
-
-        .timeline-node {
-            padding: 2.8rem;
-        }
-
-        .timeline-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.2rem;
-        }
-
-        .timeline-meta .period {
-            font-family: var(--font-mono);
-            font-size: 1.3rem;
-            color: var(--primary-neon);
-            background: rgba(56, 189, 248, 0.08);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            padding: 0.4rem 1.2rem;
-            border-radius: 20px;
-        }
-
-        .timeline-meta .institution {
-            font-size: 1.3rem;
-            color: var(--text-secondary);
-            font-weight: 500;
-        }
-
-        .timeline-node h4 {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        /* Highlight feature block */
-        .feature-box {
-            background: rgba(56, 189, 248, 0.03);
-            border: 1px solid rgba(56, 189, 248, 0.15);
-            border-radius: 16px;
-            padding: 2rem;
-            margin: 2.5rem 0;
-        }
-
-        .feature-box h4 {
-            font-size: 1.6rem;
-            color: var(--primary-neon);
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        /* ==========================================================================
-           5. KEYFRAME ANIMATIONS
-           ========================================================================== */
-        @keyframes caretBlink {
-            from, to { border-color: transparent; }
-            50% { border-color: var(--primary-neon); }
-        }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
-            70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
-        }
-
-        /* ==========================================================================
-           6. RESPONSIVE MEDIA QUERIES
-           ========================================================================== */
-        @media (max-width: 992px) {
-            html { font-size: 58%; }
-            .hero-layout { grid-template-columns: 1fr; gap: 5rem; }
-            .about-layout { grid-template-columns: 1fr; gap: 5rem; }
-        }
-
-        @media (max-width: 768px) {
-            .hamburger { display: flex; }
-            .nav-menu {
-                position: absolute;
-                top: 100%;
-                left: -100%;
-                width: 100%;
-                background: rgba(3, 7, 18, 0.98);
-                flex-direction: column;
-                padding: 4rem 0;
-                transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-                border-bottom: 1px solid var(--glass-border);
-            }
-            .nav-menu.mobile-active { left: 0; }
-            .hero-left h1 { font-size: 3.8rem; }
-            .hero-actions { flex-direction: column; width: 100%; }
-            .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
-            .timeline-meta { flex-direction: column; align-items: flex-start; gap: 1rem; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thakur Piyush Singh | Executive Portfolio</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;text-decoration:none;font-family:'Plus Jakarta Sans',sans-serif}
+
+:root{
+--bg-deep:#030712;
+--bg-surface:rgba(15,23,42,.72);
+--bg-surface-hover:rgba(30,41,59,.85);
+--primary-neon:#38bdf8;
+--secondary-neon:#818cf8;
+--accent-purple:#c084fc;
+--accent-green:#34d399;
+--accent-amber:#fbbf24;
+--text-primary:#f8fafc;
+--text-secondary:#94a3b8;
+--glass-border:rgba(255,255,255,.08);
+--glass-highlight:rgba(255,255,255,.15);
+--gradient-accent:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);
+--font-mono:'JetBrains Mono',monospace;
+}
+
+html{font-size:62.5%;scroll-behavior:smooth;overflow-x:hidden}
+
+body{
+background-color:var(--bg-deep);
+background-image:
+linear-gradient(rgba(3,7,18,.88),rgba(3,7,18,.80)),
+radial-gradient(rgba(56,189,248,.06) 1px, transparent 1px),
+url('https://images.unsplash.com/vector-1796982133026-99a162692c75?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');
+background-size:auto, 36px 36px, cover;
+background-position:center, center, center;
+background-attachment:fixed;
+color:var(--text-primary);
+min-height:100vh;
+line-height:1.6;
+}
+
+section{
+min-height:100vh;
+padding:13rem 8% 7rem;
+max-width:1400px;
+margin:auto;
+position:relative;
+z-index:1;
+}
+
+.glow-bg{
+position:fixed;
+width:460px;height:460px;
+background:var(--gradient-accent);
+filter:blur(150px);
+opacity:.12;border-radius:50%;
+pointer-events:none;z-index:0;
+}
+
+.glass-card{
+background:var(--bg-surface);
+border:1px solid var(--glass-border);
+border-radius:20px;
+backdrop-filter:blur(22px);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 15px 35px rgba(0,0,0,.35);
+transition:.35s cubic-bezier(.2,.8,.2,1);
+}
+
+.glass-card:hover{
+border-color:rgba(56,189,248,.45);
+background:var(--bg-surface-hover);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 22px 45px rgba(0,0,0,.45);
+transform:translateY(-4px);
+}
+
+/* NAVIGATION */
+
+.navbar{
+position:fixed;top:0;left:0;width:100%;
+padding:1.6rem 6%;
+background:rgba(3,7,18,.88);
+backdrop-filter:blur(24px);
+z-index:1000;
+border-bottom:1px solid var(--glass-border);
+}
+
+.nav-wrapper{
+display:flex;justify-content:space-between;
+align-items:center;max-width:1320px;margin:auto;
+}
+
+.brand-logo{
+display:flex;align-items:center;gap:1.3rem;
+font-size:1.65rem;font-weight:700;color:white;cursor:pointer;
+}
+
+.brand-sub{
+display:block;font-size:1.05rem;font-weight:500;
+color:var(--primary-neon);font-family:var(--font-mono);
+letter-spacing:.5px;
+}
+
+.avatar-frame{
+width:44px;height:44px;border-radius:12px;
+overflow:hidden;border:1.5px solid var(--primary-neon);
+box-shadow:0 0 15px rgba(56,189,248,.25);
+}
+
+.avatar-frame img{width:100%;height:100%;object-fit:cover}
+
+.nav-menu{
+display:flex;align-items:center;list-style:none;gap:2.4rem;
+}
+
+.nav-item a{
+font-size:1.35rem;font-weight:500;color:var(--text-secondary);
+transition:.3s;position:relative;padding:.5rem 0;
+}
+
+.nav-item a:hover,.nav-item.active-nav a{color:var(--primary-neon)}
+
+.nav-item.active-nav a::after{
+content:'';position:absolute;bottom:0;left:0;
+width:100%;height:2px;background:var(--gradient-accent);
+border-radius:2px;
+}
+
+.hamburger{
+display:none;cursor:pointer;flex-direction:column;gap:6px;
+}
+
+.hamburger span{width:26px;height:2px;background:white;border-radius:2px;transition:.3s}
+
+/* SECTION HEADINGS */
+
+.section-header{margin-bottom:4.5rem}
+
+.section-header .tag{
+font-family:var(--font-mono);
+font-size:1.25rem;color:var(--primary-neon);
+letter-spacing:2.5px;text-transform:uppercase;
+display:inline-flex;align-items:center;gap:.8rem;
+margin-bottom:1rem;
+}
+
+.section-header h2{font-size:4rem;font-weight:800;letter-spacing:-.5px}
+
+.section-header h2 span{
+background:var(--gradient-accent);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.about-intro{
+font-size:1.55rem;color:var(--text-secondary);
+margin-top:1rem;max-width:750px;
+}
+
+/* HERO */
+
+.hero{
+display:flex;flex-direction:column;justify-content:center;min-height:100vh;
+}
+
+.hero-layout{
+display:grid;grid-template-columns:1.2fr .8fr;
+gap:5.5rem;align-items:center;width:100%;
+}
+
+.code-badge{
+font-family:var(--font-mono);
+font-size:1.25rem;
+background:rgba(56,189,248,.1);
+border:1px solid rgba(56,189,248,.35);
+padding:.7rem 1.6rem;border-radius:30px;
+color:var(--primary-neon);
+display:inline-flex;align-items:center;gap:.8rem;
+margin-bottom:2.2rem;
+}
+
+.pulse-dot{
+width:8px;height:8px;border-radius:50%;
+background:var(--accent-green);
+box-shadow:0 0 10px var(--accent-green);
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%,100%{opacity:1;transform:scale(1)}
+50%{opacity:.5;transform:scale(1.3)}
+}
+
+.hero-left h1{
+font-size:4.9rem;font-weight:800;
+line-height:1.15;margin-bottom:1.8rem;letter-spacing:-1px;
+}
+
+.hero-left h1 span{
+background:var(--gradient-accent);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero-left h3{
+font-size:2.2rem;color:var(--text-secondary);
+margin-bottom:2rem;font-weight:500;
+}
+
+.dynamic-text{color:var(--primary-neon);font-weight:700}
+
+.cursor{
+color:var(--primary-neon);
+animation:blink .8s infinite;
+font-weight:400;
+}
+
+@keyframes blink{
+0%,50%{opacity:1}
+51%,100%{opacity:0}
+}
+
+.desc{
+font-size:1.5rem;color:var(--text-secondary);
+line-height:1.85;margin-bottom:3rem;
+}
+
+.desc strong{color:var(--primary-neon)}
+
+.hero-actions{
+display:flex;flex-wrap:wrap;gap:1.4rem;
+}
+
+.btn-primary,.btn-secondary,.btn-third,.btn-outline{
+display:inline-flex;align-items:center;
+justify-content:center;gap:1rem;
+padding:1.35rem 2.3rem;border-radius:12px;
+font-size:1.38rem;font-weight:700;
+color:white;transition:.3s;cursor:pointer;border:none;
+}
+
+.btn-primary{
+background:linear-gradient(135deg,#2563eb,#4f46e5);
+box-shadow:0 8px 20px rgba(37,99,235,.3);
+}
+.btn-secondary{background:linear-gradient(135deg,#eab308,#f59e0b);color:#0f172a}
+.btn-third{background:linear-gradient(135deg,#059669,#10b981)}
+.btn-outline{
+background:rgba(255,255,255,.04);
+border:1px solid var(--glass-highlight);
+color:var(--text-primary);
+}
+
+.btn-primary:hover,.btn-secondary:hover,.btn-third:hover,.btn-outline:hover{
+transform:translateY(-3px);
+box-shadow:0 12px 28px rgba(56,189,248,.28);
+}
+
+/* QUICK METRICS STRIP */
+
+.metrics-grid{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:2rem;margin-top:5rem;width:100%;
+}
+
+.metric-card{
+padding:2.2rem;text-align:center;
+}
+
+.metric-num{
+font-size:3rem;font-weight:800;
+background:var(--gradient-accent);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:.4rem;
+}
+
+.metric-label{
+font-size:1.25rem;color:var(--text-secondary);
+font-family:var(--font-mono);
+}
+
+/* DASHBOARD */
+
+.hero-right-dashboard{padding:3rem}
+
+.dashboard-header{
+display:flex;justify-content:space-between;
+align-items:center;margin-bottom:2.4rem;
+padding-bottom:1.4rem;
+border-bottom:1px solid var(--glass-border);
+}
+
+.dots{display:flex;gap:8px}
+.dots span{width:11px;height:11px;border-radius:50%}
+.dots span:nth-child(1){background:#ef4444}
+.dots span:nth-child(2){background:#eab308}
+.dots span:nth-child(3){background:#22c55e}
+
+.status{
+font-size:1.15rem;color:var(--accent-green);
+font-family:var(--font-mono);
+display:flex;align-items:center;gap:.6rem;
+}
+
+.stat-row{
+display:flex;justify-content:space-between;
+gap:1rem;align-items:center;
+padding:1.35rem 0;
+border-bottom:1px dashed rgba(255,255,255,.08);
+}
+
+.stat-label{font-size:1.3rem;color:var(--text-secondary)}
+.stat-value{font-size:1.25rem;color:var(--primary-neon);font-weight:600;text-align:right}
+
+.dashboard-footer{margin-top:2.8rem}
+
+.social-media-links{
+display:flex;justify-content:center;gap:1.3rem;
+margin-bottom:2.2rem;
+}
+
+.social-media-links a{
+width:44px;height:44px;
+display:flex;align-items:center;justify-content:center;
+border-radius:12px;background:rgba(255,255,255,.06);
+border:1px solid var(--glass-border);
+color:white;font-size:1.8rem;transition:.3s;
+}
+
+.social-media-links a:hover{
+background:var(--primary-neon);
+color:#030712;
+transform:translateY(-4px);
+box-shadow:0 8px 20px rgba(56,189,248,.35);
+}
+
+/* ABOUT */
+
+.about-layout{
+display:grid;grid-template-columns:1.15fr .85fr;
+gap:4.5rem;align-items:start;
+}
+
+.profile-heading{margin-bottom:2.2rem}
+
+.profile-heading h3{font-size:2.9rem;font-weight:800}
+
+.profile-heading h3 span{
+background:var(--gradient-accent);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.profile-role{
+font-size:1.4rem;color:var(--primary-neon);
+font-weight:600;margin-top:.8rem;font-family:var(--font-mono);
+}
+
+.about-bio p{
+font-size:1.5rem;line-height:1.9;
+color:var(--text-secondary);margin-bottom:1.8rem;
+}
+
+.feature-box{
+background:rgba(56,189,248,.05);
+border:1px solid rgba(56,189,248,.2);
+border-radius:16px;padding:2.3rem;
+margin:2.2rem 0;
+transition:.3s;
+}
+
+.feature-box:hover{transform:translateY(-3px);border-color:var(--primary-neon)}
+
+.feature-box h4{
+font-size:1.65rem;color:var(--primary-neon);
+margin-bottom:.8rem;display:flex;align-items:center;gap:.9rem;
+}
+
+.disciplines-container{margin-top:4rem}
+
+.disciplines-container h3{
+font-size:2.4rem;margin-bottom:2rem;font-weight:700;
+}
+
+.disciplines-grid{
+display:grid;grid-template-columns:repeat(2,1fr);gap:1.8rem;
+}
+
+.discipline-card{
+background:var(--bg-surface);
+padding:2.2rem;border-radius:16px;
+border:1px solid var(--glass-border);
+transition:.3s;
+}
+
+.discipline-card:hover{
+transform:translateY(-4px);
+border-color:var(--primary-neon);
+}
+
+.discipline-card h4{
+font-size:1.6rem;color:var(--primary-neon);
+margin-bottom:.8rem;display:flex;align-items:center;gap:.8rem;
+}
+
+.discipline-card p{
+font-size:1.35rem;line-height:1.7;
+color:var(--text-secondary);
+}
+
+/* SKILL BARS */
+
+.skills-box{padding:2.6rem;margin-top:2rem}
+
+.skills-box h4{
+font-size:1.8rem;margin-bottom:2rem;
+display:flex;align-items:center;gap:.9rem;color:white;
+}
+
+.skill-item{margin-bottom:1.8rem}
+
+.skill-top{
+display:flex;justify-content:space-between;
+font-size:1.3rem;margin-bottom:.7rem;
+}
+
+.skill-name{color:var(--text-primary);font-weight:600}
+.skill-pct{color:var(--primary-neon);font-family:var(--font-mono)}
+
+.skill-track{
+width:100%;height:8px;border-radius:8px;
+background:rgba(255,255,255,.08);overflow:hidden;
+}
+
+.skill-fill{
+height:100%;border-radius:8px;
+background:var(--gradient-accent);
+transition:width 1s ease;
+}
+
+/* TIMELINE */
+
+.timeline-container{display:flex;flex-direction:column;gap:2.2rem}
+
+.timeline-node{padding:2.6rem}
+
+.timeline-meta{
+display:flex;justify-content:space-between;
+align-items:center;gap:1rem;margin-bottom:1.2rem;
+}
+
+.period{
+font-family:var(--font-mono);
+font-size:1.15rem;color:var(--primary-neon);
+background:rgba(56,189,248,.1);
+padding:.35rem 1rem;border-radius:20px;
+}
+
+.institution{font-size:1.2rem;color:var(--text-secondary);font-weight:500}
+
+.timeline-node h4{font-size:1.85rem;color:white}
+
+.timeline-node > p{
+font-size:1.4rem;color:var(--text-secondary);
+line-height:1.8;margin-top:1.2rem;
+}
+
+.tag-cloud{
+display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;
+}
+
+.tech-tag{
+font-size:1.15rem;font-family:var(--font-mono);
+padding:.45rem 1.1rem;border-radius:8px;
+background:rgba(129,140,248,.1);
+border:1px solid rgba(129,140,248,.25);
+color:#c7d2fe;
+}
+
+/* PROJECTS & SERVICES */
+
+.projects-grid{
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:2.6rem;margin-bottom:5rem;
+}
+
+.project-card{
+padding:3rem;display:flex;flex-direction:column;justify-content:space-between;
+}
+
+.project-icon{
+width:54px;height:54px;border-radius:14px;
+background:rgba(56,189,248,.12);
+border:1px solid rgba(56,189,248,.3);
+display:flex;align-items:center;justify-content:center;
+font-size:2.3rem;color:var(--primary-neon);
+margin-bottom:2rem;
+}
+
+.project-card h3{font-size:2.2rem;margin-bottom:1rem;color:white}
+
+.project-card p{
+font-size:1.45rem;color:var(--text-secondary);
+line-height:1.75;margin-bottom:2rem;
+}
+
+.project-footer{
+display:flex;justify-content:space-between;align-items:center;
+gap:1rem;margin-top:2rem;padding-top:1.6rem;
+border-top:1px solid var(--glass-border);
+}
+
+/* FOOTER */
+
+.site-footer{
+position:relative;z-index:1;
+border-top:1px solid var(--glass-border);
+background:rgba(3,7,18,.9);
+padding:3.5rem 8%;
+margin-top:4rem;
+}
+
+.footer-inner{
+max-width:1320px;margin:auto;
+display:flex;justify-content:space-between;align-items:center;
+flex-wrap:wrap;gap:2rem;
+}
+
+.footer-copy{
+font-size:1.3rem;color:var(--text-secondary);
+}
+
+.footer-copy span{color:var(--primary-neon);font-weight:600}
+
+.footer-links{
+display:flex;gap:2rem;flex-wrap:wrap;
+}
+
+.footer-links a{
+font-size:1.3rem;color:var(--text-secondary);transition:.3s;
+}
+
+.footer-links a:hover{color:var(--primary-neon)}
+
+/* SCROLL TOP */
+
+.scroll-top{
+position:fixed;bottom:3rem;right:3rem;
+width:46px;height:46px;border-radius:12px;
+background:var(--gradient-accent);
+color:white;border:none;cursor:pointer;
+display:flex;align-items:center;justify-content:center;
+font-size:1.8rem;z-index:999;
+box-shadow:0 10px 25px rgba(56,189,248,.35);
+transition:.3s;
+}
+
+.scroll-top:hover{transform:translateY(-4px)}
+
+/* RESPONSIVE */
+
+@media(max-width:1024px){
+html{font-size:58%}
+.hero-layout,.about-layout,.projects-grid{grid-template-columns:1fr;gap:3.5rem}
+.metrics-grid{grid-template-columns:repeat(2,1fr)}
+.disciplines-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:768px){
+.hamburger{display:flex}
+.nav-menu{
+position:absolute;top:100%;left:-100%;
+width:100%;background:#030712;
+border-bottom:1px solid var(--glass-border);
+flex-direction:column;padding:3rem;gap:2rem;
+transition:.3s;
+}
+.nav-menu.mobile-active{left:0}
+.hero-left h1{font-size:3.5rem}
+.section-header h2{font-size:3.2rem}
+.hero-actions{flex-direction:column}
+.btn-primary,.btn-secondary,.btn-third,.btn-outline{width:100%}
+.timeline-meta{flex-direction:column;align-items:flex-start}
+section{padding:11.5rem 6% 5rem}
+.metrics-grid{grid-template-columns:1fr}
+.footer-inner{flex-direction:column;text-align:center}
+}
+</style>
 </head>
+
 <body ng-controller="ViewController">
 
-    <div class="glow-bg" style="top: -100px; left: -100px;"></div>
-    <div class="glow-bg" style="bottom: 100px; right: -100px;"></div>
+<div class="glow-bg" style="top:-120px;left:-120px"></div>
+<div class="glow-bg" style="bottom:60px;right:-120px;opacity:.09"></div>
 
-    <!-- NAVIGATION COMPONENT -->
-    <nav class="navbar">
-        <div class="nav-wrapper">
-            <div class="brand-logo">
-                <div class="avatar-frame">
-                    <img src="11.jfif" alt="Thakur Piyush Singh">
-                </div>
-                <span>Thakur Piyush Singh....</span>
-            </div>
-            <ul class="nav-menu" ng-class="{'mobile-active': isMobileMenuOpen}">
-                <li class="nav-item" ng-class="{'active-nav': currentActiveTab === 'home'}">
-                    <a href="css111.html" ng-click="setActiveTab('home')">Home</a>
-                </li>
-                <li class="nav-item" ng-class="{'active-nav': currentActiveTab === 'about'}">
-                    <a href="iot2.html" ng-click="setActiveTab('about')">About</a>
-                </li>
-                <li class="nav-item">
-                    <a href="imgp.html">Pinterest</a>
-                </li>
-                <li class="nav-item">
-                    <a href="xxx11.html">Ventures</a>
-                </li>
-                <li class="nav-item">
-                    <a href="abc notes.html">Academic Notes</a>
-                </li>
-                <li class="nav-item">
-                    <a href="contact us.html">Connect</a>
-                </li>
-            </ul>
-            <div class="hamburger" ng-click="toggleMobileMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
+<!-- NAVBAR -->
 
-    <!-- MAIN SPA CONTAINER -->
-    <main class="spa-view-container">
+<nav class="navbar">
+<div class="nav-wrapper">
 
-        <!-- HERO VIEW -->
-        <section id="home" class="hero" ng-show="currentActiveTab === 'home'">
-            <div class="hero-layout">
-                <div class="hero-left">
-                    <span class="code-badge"><i class="fas fa-terminal"></i> THE DEVELOPER</span>
-                    <h1>Empowering Digital Systems with <span class="accent">Modern Web Architecture..</span></h1>
-                    <h3>I am a <span class="dynamic-text">{{currentlyTypedText}}</span></h3>
-                    
-                    <div class="desc">
-                        <p>Hello, I am <strong>Thakur Piyush Singh</strong>—Founder &amp; CEO specializing in advanced web architecture solutions, functional single-page application frameworks, and high-performance system configurations.</p>
-                        
-                        <div class="feature-box">
-                            <h4><i class="fas fa-cubes"></i> Architecture &amp; Integration</h4>
-                            <p>Operating out of Prayagraj, UP, I combine optimized client-side interfaces with robust backend logic. My primary expertise centers on bridging computer networking fundamentals with scalable full-stack development.</p>
-                        </div>
+<div class="brand-logo" ng-click="setActiveTab('home')">
+<div class="avatar-frame">
+<img src="11.jfif" alt="Piyush Singh">
+</div>
+<div>
+<span>Thakur Piyush Singh</span>
+<span class="brand-sub">  The -Developer </span>
+</div>
+</div>
 
-                        <p>Web development balances front-end visual user interfaces with back-end computational logic—connecting APIs, persistent databases, and security protocols to process data securely across modern devices.</p>
-                    </div>
-                    <div class="hero-actions">
-                        <a href="wallpixapk.html" class="btn-primary">WALLPIX APK <i class="fas fa-arrow-right"></i></a><br>
-                        <a href="download apk.html" ng-click="setActiveTab('about')" class="btn-secondary">Download WALLPIX-APK</a><br>
-						 <a href="ppsapk.html" ng-click="setActiveTab('about')" class="btn-third">Download Piyush Portfolio Apps</a>
-                    </div>
-                </div>
+<ul class="nav-menu" ng-class="{'mobile-active':isMobileMenuOpen}">
+<li class="nav-item" ng-class="{'active-nav':currentActiveTab==='home'}">
+<a href="#home" ng-click="setActiveTab('home')">Home</a>
+</li>
+<li class="nav-item" ng-class="{'active-nav':currentActiveTab==='about'}">
+<a href="#about" ng-click="setActiveTab('about')">About</a>
+</li>
+<li class="nav-item" ng-class="{'active-nav':currentActiveTab==='projects'}">
+<a href="#projects" ng-click="setActiveTab('projects')">Projects</a>
+</li>
+<li class="nav-item"><a href="xxx11.html">Ventures</a></li>
+<li class="nav-item"><a href="abc notes.html">Academic Notes</a></li>
+<li class="nav-item"><a href="contact us.html">Connect</a></li>
+</ul>
 
-                <div class="hero-right">
-                    <div class="hero-right-dashboard">
-                        <div class="dashboard-header">
-                            <div class="dots"><span></span><span></span><span></span></div>
-                            <div class="status"><span class="pulse-dot"></span> Web Developer..</div>
-                        </div>
-                        <div class="stat-row"><span class="stat-label">Entity</span><span class="stat-value"><i>Thakur Piyush Singh..</i></span></div>
-                        <div class="stat-row"><span class="stat-label">Specialization</span><span class="stat-value">Full Stack Devloper</span></div>
-                        <div class="stat-row"><span class="stat-label">Core Stack</span><span class="stat-value">JS / Angular / Python / C</span></div>
-                        <div class="stat-row"><span class="stat-label">Role</span><span class="stat-value">Founder &amp; CEO</span></div>
-                        
-                        <div class="dashboard-footer">
-                            <div class="social-media-links">
-                                <a href="https://instagram.com/piyushpps99" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                                <a href="https://t.me/piyushpps99" target="_blank" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
-                                <a href="https://www.linkedin.com/in/thakur-piyush-singh-399830315" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                                <a href="https://github.com/Piyushpps99" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                            </div>
-                            <a href="contact us.html" class="btn-primary" style="justify-content: center; padding: 1.2rem; width: 100%;">Let's - Connect....</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<div class="hamburger" ng-click="toggleMobileMenu()">
+<span></span><span></span><span></span>
+</div>
+</div>
+</nav>
 
-        <!-- ABOUT VIEW -->
-        <section id="about" ng-show="currentActiveTab === 'about'">
-            <div class="section-header">
-                <span class="tag">System Overview</span>
-                <h2>About <span>Me</span></h2>
-            </div>
-            <div class="about-layout">
-                <div class="about-bio">
-                    <p>I am an application engineer and technology architect operating out of Prayagraj, UP. Possessing a solid foundational background in analytics and full system design, I specialize in connecting front-end user experience systems directly with secure database backends.</p>
-                    
-                    <p>Networking is the core foundation of my engineering methodology—interconnecting computing devices, systems, and human platforms to optimize communication across both technical infrastructure and business networks.</p>
-                    
-                    <div class="disciplines-container">
-                        <h3>Core Disciplines</h3>
-                        
-                        <div class="discipline-card">
-                            <h4><i class="fas fa-code"></i> Front-End Development</h4>
-                            <p>Crafting client-side visuals and interactivity using HTML5, CSS3, JavaScript, and SPA frameworks like AngularJS.</p>
-                        </div>
-                        
-                        <div class="discipline-card">
-                            <h4><i class="fas fa-server"></i> Back-End Development</h4>
-                            <p>Constructing server-side operations, handling data processing, and securing enterprise APIs.</p>
-                        </div>
-                        
-                        <div class="discipline-card">
-                            <h4><i class="fas fa-network-wired"></i> Database &amp; Network Architecture</h4>
-                            <p>Structuring persistent datasets and designing interconnected digital systems for optimal performance.</p>
-                        </div>
-                    </div>
-                </div>
+<main>
 
-                <div class="timeline-container">
-                    <div class="timeline-node glass-card">
-                        <div class="timeline-meta">
-                            <span class="period">Active Session</span>
-                            <span class="institution">UIT Prayagraj</span>
-                        </div>
-                        <h4>Master of Computer Applications (MCA)</h4>
-                    </div>
-                    <div class="timeline-node glass-card">
-                        <div class="timeline-meta">
-                            <span class="period">Advanced Certification</span>
-                            <span class="institution">NIELIT</span>
-                        </div>
-                        <h4>O Level Certification</h4>
-                    </div>
-                </div>
-            </div>
-        </section>
+<!-- HOME SECTION -->
 
-    </main>
+<section id="home" class="hero" ng-show="currentActiveTab==='home'">
 
-    <!-- ANGULARJS LOGIC -->
-    <script>
-        var app = angular.module('portfolioApp', []);
-        app.controller('ViewController', function($scope, $interval) {
-            $scope.currentActiveTab = 'home';
-            $scope.isMobileMenuOpen = false;
+<div class="hero-layout">
 
-            $scope.setActiveTab = function(tabName) {
-                $scope.currentActiveTab = tabName;
-                $scope.isMobileMenuOpen = false;
-            };
+<div class="hero-left">
 
-            $scope.toggleMobileMenu = function() {
-                $scope.isMobileMenuOpen = !$scope.isMobileMenuOpen;
-            };
+<span class="code-badge">
+<span class="pulse-dot"></span> THE DEVELOPER • PRAYAGRAJ, INDIA
+</span>
 
-            var titles = ["App- Developer & Full-Stack Developer.",  "Software Enginner...."];
-            var titleIndex = 0;
-            var charIndex = 0;
-            var isDeleting = false;
-            $scope.currentlyTypedText = '';
+<h1>
+Empowering Digital Systems with
+<span>Modern Web Architecture.</span>
+</h1>
 
-            function typeEffect() {
-                var currentFullText = titles[titleIndex];
-                if (isDeleting) {
-                    $scope.currentlyTypedText = currentFullText.substring(0, charIndex - 1);
-                    charIndex--;
-                } else {
-                    $scope.currentlyTypedText = currentFullText.substring(0, charIndex + 1);
-                    charIndex++;
-                }
+<h3>I am a <span class="dynamic-text">{{currentlyTypedText}}</span><span class="cursor">|</span></h3>
 
-                if (!isDeleting && charIndex === currentFullText.length) {
-                    isDeleting = true;
-                    $interval(typeEffect, 1500, 1);
-                    return;
-                } else if (isDeleting && charIndex === 0) {
-                    isDeleting = false;
-                    titleIndex = (titleIndex + 1) % titles.length;
-                }
+<div class="desc">
 
-                var speed = isDeleting ? 50 : 100;
-                $interval(typeEffect, speed, 1);
-            }
+<p>
+Hello, I am <strong>Thakur Piyush Singh</strong>,
+a technology enthusiast, web designer, and application developer
+focused on building clean, responsive, and user-friendly digital experiences.
+</p>
 
-            typeEffect();
-        });
-    </script>
+<div class="feature-box">
+<h4><i class="fas fa-cubes"></i> Architecture & Integration</h4>
+<p>
+Combining modern front-end interfaces, solid programming fundamentals,
+and mobile app packaging to transform ideas into reliable digital products.
+</p>
+</div>
+
+<p>
+Currently pursuing my <strong>MCA at United Institute of Management</strong>,
+I actively explore front-end architecture, Android applications,
+database systems, networking, and emerging cybersecurity concepts.
+</p>
+
+</div>
+
+<div class="hero-actions">
+<a href="wallpixapk.html" class="btn-primary">
+<i class="fas fa-mobile-screen-button"></i> WALLPIX APK
+</a>
+
+<a href="download apk.html" class="btn-secondary">
+<i class="fas fa-download"></i> Download WALLPIX
+</a>
+
+<a href="ppsapk.html" class="btn-third">
+<i class="fab fa-android"></i> Portfolio App
+</a>
+
+<a href="#projects" ng-click="setActiveTab('projects')" class="btn-outline">
+View Projects <i class="fas fa-arrow-right"></i>
+</a>
+</div>
+</div>
+
+<div class="hero-right">
+<div class="hero-right-dashboard glass-card">
+
+<div class="dashboard-header">
+<div class="dots"><span></span><span></span><span></span></div>
+<div class="status"><span class="pulse-dot"></span> Available for Opportunities</div>
+</div>
+
+<div class="stat-row">
+<span class="stat-label">Developer</span>
+<span class="stat-value">Thakur Piyush Singh</span>
+</div>
+
+<div class="stat-row">
+<span class="stat-label">Location</span>
+<span class="stat-value">Prayagraj, UP, India</span>
+</div>
+
+<div class="stat-row">
+<span class="stat-label">Specialization</span>
+<span class="stat-value">Web & Android Apps</span>
+</div>
+
+<div class="stat-row">
+<span class="stat-label">Core Stack</span>
+<span class="stat-value">HTML / CSS / JS / C / Python /C++ / Java</span>
+</div>
+
+<div class="stat-row">
+<span class="stat-label">Education</span>
+<span class="stat-value">MCA (Pursuing)</span>
+</div>
+
+<div class="stat-row">
+<span class="stat-label">Certification</span>
+<span class="stat-value">NIELIT O Level</span>
+</div>
+
+<div class="dashboard-footer">
+
+<div class="social-media-links">
+<a href="https://instagram.com/piyushpps99" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+<a href="https://t.me/piyushpps99" target="_blank" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+<a href="https://www.linkedin.com/in/thakur-piyush-singh-399830315" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+<a href="https://github.com/Piyushpps99" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+</div>
+
+<a href="contact us.html" class="btn-primary" style="width:100%">
+<i class="fas fa-paper-plane"></i> Let's Connect
+</a>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- QUICK METRICS STRIP -->
+
+<div class="metrics-grid">
+<div class="metric-card glass-card">
+<div class="metric-num">4+</div>
+<div class="metric-label">Live Projects & Apps</div>
+</div>
+<div class="metric-card glass-card">
+<div class="metric-num">6+</div>
+<div class="metric-label">Core Technologies</div>
+</div>
+<div class="metric-card glass-card">
+<div class="metric-num">MCA</div>
+<div class="metric-label">Postgraduate Track</div>
+</div>
+<div class="metric-card glass-card">
+<div class="metric-num">100%</div>
+<div class="metric-label">Responsive Design Focus</div>
+</div>
+</div>
+
+</section>
+
+<!-- PROFESSIONAL ABOUT SECTION -->
+
+<section id="about" ng-show="currentActiveTab==='about'">
+
+<div class="section-header">
+<span class="tag"><i class="fas fa-user-astronaut"></i> PERSONAL PROFILE & PROFESSIONAL JOURNEY</span>
+<h2>About <span>Me</span></h2>
+<p class="about-intro">
+Technology Enthusiast | Web Designer | Android App Developer | MCA Candidate dedicated to building practical, modern digital solutions.
+</p>
+</div>
+
+<div class="about-layout">
+
+<!-- PERSONAL INTRODUCTION -->
+
+<div class="about-bio">
+
+<div class="profile-heading">
+<h3>Hello, I'm <span>Thakur Piyush Singh</span></h3>
+<p class="profile-role">
+Web Designer • App Developer • Front-End Developer
+</p>
+</div>
+
+<p>
+I am Thakur Piyush Singh, a technology enthusiast, creative web designer,
+and aspiring software engineer from Prayagraj, Uttar Pradesh, India.
+I enjoy turning ambitious ideas into sleek, interactive, and reliable
+digital products using modern web and programming technologies.
+</p>
+
+<p>
+Currently, I am pursuing a Master of Computer Applications (MCA) at
+United Institute of Management. Through my coursework and independent
+projects—such as custom Android APKs, academic note portals, and
+executive portfolios—I continuously strengthen my grasp of software
+architecture, problem solving, and user-centric design.
+</p>
+
+<p>
+Beyond coding, I actively stay curious about cybersecurity, ethical hacking,
+networking protocols, and artificial intelligence to prepare for the evolving
+landscape of modern software engineering.
+</p>
+
+<div class="feature-box">
+<h4><i class="fas fa-rocket"></i> My Professional Vision</h4>
+<p>
+To evolve into a versatile full-stack software engineer who builds
+scalable applications, solves real-world problems through clean code,
+and contributes meaningful value to the tech ecosystem.
+</p>
+</div>
+
+<div class="feature-box">
+<h4><i class="fas fa-lightbulb"></i> Core Philosophy</h4>
+<p>
+Consistency, curiosity, and craftsmanship. Every line of code and every
+interface decision is an opportunity to improve, simplify, and deliver a
+better user experience.
+</p>
+</div>
+
+<!-- TECHNICAL EXPERTISE GRID -->
+
+<div class="disciplines-container">
+
+<h3>Core Technical Disciplines</h3>
+
+<div class="disciplines-grid">
+<div class="discipline-card">
+<h4><i class="fas fa-laptop-code"></i> Front-End Development</h4>
+<p>Responsive, mobile-first interfaces using HTML5, CSS3, JavaScript, and AngularJS with clean glassmorphic UI patterns.</p>
+</div>
+
+<div class="discipline-card">
+<h4><i class="fas fa-mobile-alt"></i> Android App Packaging</h4>
+<p>Developing and packaging web applications into installable Android APKs like WALLPIX and the Portfolio App.</p>
+</div>
+
+<div class="discipline-card">
+<h4><i class="fas fa-code"></i> Programming Logic</h4>
+<p>Strong foundation in algorithms, data structures, and problem solving using C, C++, JavaScript, and Python.</p>
+</div>
+
+<div class="discipline-card">
+<h4><i class="fas fa-database"></i> Database & Backend</h4>
+<p>Understanding relational database concepts, SQL fundamentals, data modeling, and server-side integration.</p>
+</div>
+
+<div class="discipline-card">
+<h4><i class="fas fa-network-wired"></i> Computer Networking</h4>
+<p>Solid grasp of OSI/TCP-IP models, routing fundamentals, protocols, and core network security principles.</p>
+</div>
+
+<div class="discipline-card">
+<h4><i class="fas fa-palette"></i> UI & Digital Design</h4>
+<p>Designing modern portfolios, curated visual galleries, brand layouts, and intuitive user journeys.</p>
+</div>
+</div>
+
+</div>
+
+<!-- SKILL PROFICIENCY BARS -->
+
+<div class="skills-box glass-card">
+<h4><i class="fas fa-chart-bar" style="color:var(--primary-neon)"></i> Technical Proficiency Snapshot</h4>
+
+<div class="skill-item" ng-repeat="skill in skillsList">
+<div class="skill-top">
+<span class="skill-name">{{skill.name}}</span>
+<span class="skill-pct">{{skill.level}}%</span>
+</div>
+<div class="skill-track">
+<div class="skill-fill" ng-style="{'width': skill.level + '%'}"></div>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- EDUCATION AND PROFILE TIMELINE -->
+
+<div class="timeline-container">
+
+<div class="timeline-node glass-card">
+<div class="timeline-meta">
+<span class="period">CURRENTLY PURSUING</span>
+<span class="institution">United Institute of Management</span>
+</div>
+<h4>Master of Computer Applications (MCA)</h4>
+<p>
+Deepening expertise in computer applications, data structures,
+operating systems, database management, software engineering,
+and computer networks.
+</p>
+</div>
+
+<div class="timeline-node glass-card">
+<div class="timeline-meta">
+<span class="period">CERTIFICATION</span>
+<span class="institution">NIELIT</span>
+</div>
+<h4>O Level Certification</h4>
+<p>
+Validated foundational knowledge in information technology,
+web design, programming basics, and computer systems.
+</p>
+</div>
+
+<div class="timeline-node glass-card">
+<div class="timeline-meta">
+<span class="period">GRADUATION</span>
+<span class="institution">Bachelor's Degree</span>
+</div>
+<h4>Bachelor of Arts (B.A.)</h4>
+<p>
+Built strong analytical reasoning, structured communication,
+and academic discipline.
+</p>
+</div>
+
+<div class="timeline-node glass-card">
+<div class="timeline-meta">
+<span class="period">EXPLORING NEXT</span>
+</div>
+<h4>Active Learning Interests</h4>
+<p>Focusing on expanding practical capabilities across emerging tech domains:</p>
+<div class="tag-cloud">
+<span class="tech-tag">Full-Stack Dev</span>
+<span class="tech-tag">Cybersecurity</span>
+<span class="tech-tag">Ethical Hacking</span>
+<span class="tech-tag">Artificial Intelligence</span>
+<span class="tech-tag">Android SDK</span>
+<span class="tech-tag">Cloud Basics</span>
+</div>
+</div>
+
+<div class="timeline-node glass-card">
+<div class="timeline-meta">
+<span class="period">EXECUTIVE DOSSIER</span>
+</div>
+
+<div class="stat-row">
+<span class="stat-label">Full Name</span>
+<span class="stat-value">Thakur Piyush Singh</span>
+</div>
+
+<div class="stat-row">
+<span class="stat-label">Location</span>
+<span class="stat-value">Prayagraj, India</span>
+</div>
+
+<div class="stat-row">
+<span class="stat-label">Role</span>
+<span class="stat-value">Web & App Developer</span>
+</div>
+
+<div class="stat-row">
+<span class="stat-label">Education</span>
+<span class="stat-value">MCA Candidate</span>
+</div>
+
+<div class="stat-row">
+<span class="stat-label">Languages</span>
+<span class="stat-value">English & Hindi</span>
+</div>
+
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PROJECTS & VENTURES SECTION -->
+
+<section id="projects" ng-show="currentActiveTab==='projects'">
+
+<div class="section-header">
+<span class="tag"><i class="fas fa-layer-group"></i> SELECTED WORK & DIGITAL BUILDS</span>
+<h2>Featured <span>Projects</span></h2>
+<p class="about-intro">
+A curated showcase of Android applications, web portals, academic resources, and creative visual platforms I have built.
+</p>
+</div>
+
+<div class="projects-grid">
+
+<div class="project-card glass-card">
+<div>
+<div class="project-icon"><i class="fab fa-android"></i></div>
+<h3>WALLPIX Android App</h3>
+<p>
+A high-performance HD &amp; 4K wallpaper discovery and download application
+engineered for Android, featuring curated collections, instant previews,
+offline-friendly caching, and smooth mobile navigation.
+</p>
+<div class="tag-cloud">
+<span class="tech-tag"><i class="fab fa-android"></i> Android APK</span>
+<span class="tech-tag">HD &amp; 4K Media</span>
+<span class="tech-tag">Mobile UI/UX</span>
+<span class="tech-tag">Fast Caching</span>
+</div>
+</div>
+<div class="project-footer">
+<a href="wallpixapk.html" class="btn-primary" style="padding:1rem 1.8rem;font-size:1.3rem">Explore App <i class="fas fa-arrow-right"></i></a>
+<a href="download apk.html" class="btn-secondary" style="padding:1rem 1.8rem;font-size:1.3rem"><i class="fas fa-download"></i> Get APK</a>
+</div>
+</div>
+
+<div class="project-card glass-card">
+<div>
+<div class="project-icon"><i class="fas fa-mobile-screen"></i></div>
+<h3>Executive Portfolio APK</h3>
+<p>
+Mobile-installable Android app version of my personal executive portfolio,
+giving recruiters and peers quick offline-ready access to my profile and links.
+</p>
+<div class="tag-cloud">
+<span class="tech-tag">HTML5 / CSS3</span>
+<span class="tech-tag">AngularJS</span>
+<span class="tech-tag">APK Build</span>
+</div>
+</div>
+<div class="project-footer">
+<a href="ppsapk.html" class="btn-third" style="padding:1rem 1.8rem;font-size:1.3rem"><i class="fab fa-android"></i> Download App</a>
+</div>
+</div>
+
+<div class="project-card glass-card">
+<div>
+<div class="project-icon"><i class="fas fa-book-open"></i></div>
+<h3>Academic Notes Portal</h3>
+<p>
+A structured digital library organizing MCA and computer science study notes,
+programming references, and revision material for quick student access.
+</p>
+<div class="tag-cloud">
+<span class="tech-tag">Web Portal</span>
+<span class="tech-tag">MCA Resources</span>
+<span class="tech-tag">Documentation</span>
+</div>
+</div>
+<div class="project-footer">
+<a href="abc notes.html" class="btn-outline" style="padding:1rem 1.8rem;font-size:1.3rem">Open Notes <i class="fas fa-external-link-alt"></i></a>
+</div>
+</div>
+
+<div class="project-card glass-card">
+<div>
+<div class="project-icon"><i class="fas fa-seedling"></i></div>
+<h3>Ecology & Ecosystem Intelligence</h3>
+<p>
+A research-driven digital initiative focused on mapping biodiversity,
+tracking habitat health, analyzing nutrient and energy cycles, and
+visualizing sustainable environmental systems through structured data.
+</p>
+<div class="tag-cloud">
+<span class="tech-tag">Biodiversity</span>
+<span class="tech-tag">Food Webs</span>
+<span class="tech-tag">Habitat Monitoring</span>
+<span class="tech-tag">Sustainability</span>
+</div>
+</div>
+<div class="project-footer">
+<a href="ecology.html" class="btn-outline" style="padding:1rem 1.8rem;font-size:1.3rem">Ecology <i class="fas fa-external-link-alt"></i></a>
+</div>
+</div>
+
+<div class="project-card glass-card">
+<div>
+<div class="project-icon"><i class="fas fa-microchip"></i></div>
+<h3>Smart IoT & Automation Lab</h3>
+<p>
+An integrated hardware-software initiative focused on building connected
+smart environments, real-time sensor monitoring dashboards, and automated
+control systems using microcontrollers and wireless protocols.
+</p>
+<div class="tag-cloud">
+<span class="tech-tag">ESP32 / Arduino</span>
+<span class="tech-tag">MQTT / Wi-Fi</span>
+<span class="tech-tag">Embedded C</span>
+<span class="tech-tag">Real-Time Telemetry</span>
+</div>
+</div>
+<div class="project-footer">
+<a href="iot2.html" class="btn-outline" style="padding:1rem 1.8rem;font-size:1.3rem">Iot<i class=
+"fas fa-arrow-right"></i></a>
+<a href="Iot2.html" class="btn-outline" style="padding:1rem 1.8rem;font-size:1.3rem">Information Technology <i class="fas fa-images"></i></a>
+</div>
+</div>
+
+</div>
+<div class="project-card glass-card">
+<div>
+<div class="project-icon"><i class="fab fa-pinterest-p"></i></div>
+<h3>Pinterest Visual Discovery &amp; Photo Apps</h3>
+<p>
+A curated visual discovery suite and photo gallery experience designed for
+high-resolution moodboards, aesthetic photography collections, smart
+bookmarking, and responsive Pinterest-style masonry feeds.
+</p>
+<div class="tag-cloud">
+<span class="tech-tag">Visual Discovery</span>
+<span class="tech-tag">Moodboards</span>
+<span class="tech-tag">4K Photo Feeds</span>
+<span class="tech-tag">Mobile UI</span>
+</div>
+</div>
+<div class="project-footer">
+<a href="imgp.html" class="btn-outline" style="padding:1rem 1.8rem;font-size:1.3rem">Pinterset Gallery <i class="fas fa-images"></i></a>
+</div>
+</div>
+<!-- WHAT I OFFER -->
+
+<div class="section-header" style="margin-top:2rem;margin-bottom:3rem">
+<span class="tag"><i class="fas fa-handshake"></i> CAPABILITIES</span>
+<h2>What I Can <span>Build</span></h2>
+</div>
+
+<div class="disciplines-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+<div class="discipline-card">
+<h4><i class="fas fa-window-maximize"></i> Modern Portfolios & Landing Pages</h4>
+<p>Sleek, fast-loading personal portfolios and business landing pages tailored for all screen sizes.</p>
+</div>
+<div class="discipline-card">
+<h4><i class="fab fa-android"></i> Web-to-Android App Conversion</h4>
+<p>Transforming responsive web platforms into clean, downloadable Android APK packages.</p>
+</div>
+<div class="discipline-card">
+<h4><i class="fas fa-wand-magic-sparkles"></i> UI Redesigns & Glassmorphism</h4>
+<p>Upgrading legacy websites with modern dark-mode palettes, typography, and interactive polish.</p>
+</div>
+</div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="footer-copy">
+© 2027 <span>Thakur Piyush Singh</span> • Crafted with modern web architecture in Prayagraj, India.
+</div>
+<div class="footer-links">
+<a href="#home" ng-click="setActiveTab('home')">Home</a>
+<a href="#about" ng-click="setActiveTab('about')">About</a>
+<a href="#projects" ng-click="setActiveTab('projects')">Projects</a>
+<a href="abc notes.html">Academic Notes</a>
+<a href="contact us.html">Connect</a>
+</div>
+</div>
+</footer>
+
+<button class="scroll-top" ng-click="scrollToTop()" title="Back to Top">
+<i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- ANGULARJS FUNCTIONALITY -->
+
+<script>
+var app = angular.module('portfolioApp', []);
+
+app.controller('ViewController', function($scope, $interval, $window) {
+
+$scope.currentActiveTab = 'home';
+$scope.isMobileMenuOpen = false;
+
+$scope.skillsList = [
+{ name: 'HTML5 / CSS3 / Responsive UI', level: 92 },
+{ name: 'JavaScript & AngularJS', level: 80 },
+{ name: 'Android App Packaging (APK)', level: 82 },
+{ name: 'C / C++ Programming', level: 78 },
+{ name: 'Python Fundamentals', level: 75 },
+{ name: 'Networking & Database Concepts', level: 72 }
+];
+
+$scope.setActiveTab = function(tabName) {
+$scope.currentActiveTab = tabName;
+$scope.isMobileMenuOpen = false;
+$window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+$scope.toggleMobileMenu = function() {
+$scope.isMobileMenuOpen = !$scope.isMobileMenuOpen;
+};
+
+$scope.scrollToTop = function() {
+$window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+var titles = [
+"App Developer & Web Designer.",
+"Front-End Developer.",
+"Technology Enthusiast.",
+"Future Software Engineer.",
+"MCA Candidate at UIM."
+];
+
+var titleIndex = 0;
+var charIndex = 0;
+var isDeleting = false;
+var timer;
+
+$scope.currentlyTypedText = '';
+
+function typeEffect() {
+
+var currentText = titles[titleIndex];
+
+if(isDeleting) {
+charIndex--;
+} else {
+charIndex++;
+}
+
+$scope.currentlyTypedText = currentText.substring(0, charIndex);
+
+var speed = isDeleting ? 45 : 90;
+
+if(!isDeleting && charIndex === currentText.length) {
+isDeleting = true;
+speed = 1500;
+}
+else if(isDeleting && charIndex === 0) {
+isDeleting = false;
+titleIndex = (titleIndex + 1) % titles.length;
+speed = 400;
+}
+
+timer = $interval(typeEffect, speed, 1);
+}
+
+typeEffect();
+
+$scope.$on('$destroy', function() {
+if(timer) {
+$interval.cancel(timer);
+}
+});
+
+});
+</script>
+
 </body>
 </html>
